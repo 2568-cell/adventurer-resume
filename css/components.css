@@ -531,3 +531,182 @@ footer button:active { transform: scale(.97); }
 }
 #tour-next:active { transform: translateX(-50%) scale(.97); }
 #tour-skip:active { transform: scale(.97); }
+
+/* ============================================================
+ * —— 修炼场技能树（Task 9）：三分支竖排树 + 视口点亮 + 点击气泡
+ * 结构: #skill-tree(.skill-tree|.skill-list) > .branch > (h3, p.branch-sub,
+ *       button.skill-node(.tier-legend/.tier-advanced/.tier-basic, .lit, .open)
+ *       > span.dot + span.skill-name)；DOM 由 js/skills.js 生成，本文件只负责视觉
+ * 契约: 节点内嵌 data-desc（描述文案），.open 时 ::after 以 attr(data-desc) 显示气泡；
+ *       title 基础 tooltip 由 skills.js 点击后写入（双重 tooltip 实现）
+ * 层级: .open 气泡 z-index 7，压过相邻节点与竖线；pointer-events:none 不拦截点击
+ * 注意: 青档无 --glow-cyan 令牌，按审查裁决就地定义于本文件（night/dawn 双值），
+ *       其余颜色一律消费 tokens.css 变量
+ * ============================================================ */
+:root { --glow-cyan: 0 0 14px rgba(56, 189, 248, .38); }                 /* 青档光晕（仅本文件消费） */
+[data-theme="dawn"] { --glow-cyan: 0 0 10px rgba(2, 132, 199, .22); }    /* 黎明主题青档低调光晕 */
+
+/* —— 桌面：三列 grid，每列一条竖排树 —— */
+#skill-tree.skill-tree {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3) var(--space-2);
+  align-items: start;
+}
+
+/* —— 分支：竖线（::before 2px 渐变紫）自头部下沿贯通节点圆点 —— */
+.branch { position: relative; min-width: 0; }
+.branch h3 {
+  margin: 0 0 .15rem;
+  padding-left: 2.4rem;
+  color: var(--gold);
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  letter-spacing: .06em;
+}
+.branch-sub {
+  margin: 0 0 1.1rem;
+  padding-left: 2.4rem;
+  color: var(--text-dim);
+  font-size: .82rem;
+}
+.branch::before {
+  content: "";
+  position: absolute;
+  top: 4.2rem;
+  bottom: .5rem;
+  left: 13px;
+  width: 2px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, transparent, var(--purple) 12%, var(--purple) 88%, transparent);
+}
+
+/* —— 节点：胶囊按钮 + 左侧圆点（落在竖线上），未点亮前隐藏 —— */
+.skill-node {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: .45rem 0;
+  padding: .55rem .9rem .55rem 2.4rem;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font: inherit;
+  font-size: .95rem;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .5s ease, transform .5s ease,
+              border-color .3s ease, box-shadow .3s ease;
+}
+.skill-node.lit { opacity: 1; transform: translateY(0); }
+/* hover 放大 + 档位色光晕；!important 压过 skills.js 的入场 stagger 内联 delay */
+.skill-node.lit:hover { transform: scale(1.05); transition-delay: 0s !important; }
+.skill-node:active { transform: scale(.98); }
+.skill-name { font-weight: 600; letter-spacing: .02em; }
+
+/* —— 圆点：14px，中心对齐竖线（线左 13px 宽 2px，点左 7px 宽 14px → 中心同 14px）；内圈高光 —— */
+.dot {
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 50%;
+}
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--text) 62%, transparent), transparent 70%);
+}
+
+/* —— 三档配色：金/紫/青；hover 档位色光晕 —— */
+.tier-legend .dot { background: var(--gold); box-shadow: var(--glow-gold); }
+.tier-advanced .dot { background: var(--purple); box-shadow: var(--glow-purple); }
+.tier-basic .dot { background: var(--cyan); box-shadow: var(--glow-cyan); }
+.tier-legend .skill-name { color: var(--gold); }
+.tier-legend:hover { border-color: var(--gold); box-shadow: var(--glow-gold); }
+.tier-advanced:hover { border-color: var(--purple); box-shadow: var(--glow-purple); }
+.tier-basic:hover { border-color: var(--cyan); box-shadow: var(--glow-cyan); }
+
+/* —— .open 展开：档位色描边 + 说明气泡（::after 取 data-desc，相对节点定位）—— */
+.skill-node.open.tier-legend { border-color: var(--gold); box-shadow: var(--glow-gold); }
+.skill-node.open.tier-advanced { border-color: var(--purple); box-shadow: var(--glow-purple); }
+.skill-node.open.tier-basic { border-color: var(--cyan); box-shadow: var(--glow-cyan); }
+.skill-node.open::before {               /* 气泡尾翼：与气泡同底，压住气泡上边框线 */
+  content: "";
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 2.7rem;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 7px solid var(--panel);
+  z-index: 7;
+}
+.skill-node.open::after {                /* 气泡：--panel 底 / --border 边框 / 小字号 */
+  content: attr(data-desc);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 2.3rem;
+  right: 0;
+  z-index: 7;
+  padding: .5rem .7rem;
+  background: var(--panel);
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: .78rem;
+  line-height: 1.55;
+  text-align: left;
+  box-shadow: var(--glow-purple);
+  pointer-events: none;
+}
+
+/* —— 简洁/移动降级：纵向列表（.skill-list 由 skills.js 按 simple_mode 或 <640 判定写入）——
+ *    分支改面板卡片，不画竖线；节点透明底通栏行，无需点亮动画 */
+#skill-tree.skill-list { display: block; }
+.skill-list .branch {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-2) var(--space-1);
+  margin-bottom: var(--space-2);
+}
+.skill-list .branch::before { display: none; }
+.skill-list .branch h3, .skill-list .branch-sub { padding-left: 0; text-align: center; }
+.skill-list .skill-node {
+  opacity: 1;
+  transform: none;
+  margin: .25rem 0;
+  background: transparent;
+  border-color: transparent;
+}
+.skill-list .skill-node .dot { left: .9rem; }
+
+/* —— 平板 <1024：三分列改单列横排（分支卡片纵向堆叠，树形态保留）—— */
+@media (max-width: 1023px) {
+  #skill-tree.skill-tree { grid-template-columns: 1fr; max-width: 620px; margin: 0 auto; }
+}
+
+/* —— 移动 <640：无论 JS 判定如何，强制列表外观（竖线隐藏、分支卡片化）—— */
+@media (max-width: 639px) {
+  #skill-tree.skill-tree { display: block; max-width: none; }
+  .skill-tree .branch {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-2) var(--space-2) var(--space-1);
+    margin-bottom: var(--space-2);
+  }
+  .skill-tree .branch::before { display: none; }
+  .skill-tree .branch h3, .skill-tree .branch-sub { padding-left: 0; text-align: center; }
+  .skill-tree .skill-node { opacity: 1; transform: none; margin: .25rem 0; background: transparent; border-color: transparent; }
+  .skill-tree .skill-node .dot { left: .9rem; }
+}
