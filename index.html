@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>异世界冒险者 · 在线简历站</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6 23 Q16 4 26 23 Z' fill='%238b5cf6'/><rect x='3' y='23' width='26' height='5' rx='2' fill='%23f5c76a'/><path d='M16 6 L17.5 14.5 L26 16 L17.5 17.5 L16 26 L14.5 17.5 L6 16 L14.5 14.5 Z' fill='%23f5c76a'/></svg>">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<script defer src="js/store.js"></script>
+<script defer src="js/main.js"></script>
+</head>
+<body data-theme="night">
+  <div id="splash" aria-label="开屏动画">
+    <div class="magic-circle"><span class="rune">✦</span><span class="rune">✦</span><span class="rune">✦</span><span class="rune">✦</span></div>
+    <h1 id="splash-title">异世界冒险者 · 档案加载中</h1>
+    <button id="splash-enter">缔结冒险契约</button>
+    <button id="splash-skip">跳过</button>
+  </div>
+  <canvas id="particles"></canvas>
+  <header id="topnav">
+    <a href="#" class="logo">✦ 冒险地图</a>
+    <button id="nav-burger" aria-label="菜单">☰</button>
+    <nav id="nav-links">
+      <a href="#profile">冒险者档案</a><a href="#skills">修炼场</a>
+      <a href="#quests">任务日志</a><a href="#tavern">公会酒馆</a><a href="#guild">公会登记处</a>
+    </nav>
+  </header>
+  <main>
+    <section id="hero"><h1 class="name"></h1><p class="title"></p><p class="mbti"></p>
+      <p class="motto"></p><div id="attr-bars"></div><img id="hero-avatar" alt="头像"></section>
+    <section id="profile" class="section"><h2>冒险者档案</h2></section>
+    <section id="skills" class="section"><div id="skill-tree"></div></section>
+    <section id="quests" class="section"><div id="quest-list"></div></section>
+    <section id="tavern" class="section"><div id="trait-list"></div></section>
+    <section id="guild" class="section">
+      <div id="contact-info"></div>
+      <form id="contact-form"><input name="name" placeholder="你的称呼">
+        <textarea name="msg" placeholder="委托内容"></textarea>
+        <button type="submit">放飞信鸽</button></form>
+    </section>
+  </main>
+  <footer>
+    <button id="btn-codex">彩蛋图鉴</button><button id="btn-theme">🌙</button>
+    <button id="btn-audio">🔇</button><button id="btn-simple">简洁模式</button>
+    <button id="btn-guide" hidden>召唤伊蕾娜</button>
+  </footer>
+  <div id="guide" hidden>
+    <img id="guide-avatar" src="assets/img/elaina.svg" alt="伊蕾娜">
+    <div id="guide-bubble"><p id="guide-text"></p></div>
+    <button id="guide-minimize" aria-label="最小化">—</button>
+    <button id="guide-close" aria-label="关闭">×</button>
+  </div>
+  <div id="codex-overlay" hidden><button id="codex-close">×</button><div id="codex-grid"></div></div>
+  <div id="toast-root"></div>
+  <div id="dove" hidden>🕊</div>
+</body>
+</html>

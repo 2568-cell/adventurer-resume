@@ -1,0 +1,20 @@
+/* tokens.css — 设计令牌：双主题 CSS 变量，其余 css 文件只消费不定义 */
+:root, [data-theme="night"] {
+  --bg: #0a0e1a; --panel: #131a2e; --panel-2: #1a2340;
+  --purple: #8b5cf6; --gold: #f5c76a; --cyan: #38bdf8;
+  --text: #e2e8f0; --text-dim: #94a3b8; --border: #2b3a5e;
+  --glow-purple: 0 0 18px rgba(139, 92, 246, .45);
+  --glow-gold: 0 0 18px rgba(245, 199, 106, .45);
+  --star-opacity: .8;
+  --radius: 12px; --space-1: .5rem; --space-2: 1rem; --space-3: 2rem; --space-4: 4rem;
+  --font-title: Georgia, "Times New Roman", "STZhongsong", "SimSun", serif;
+  --font-body: system-ui, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+[data-theme="dawn"] {
+  --bg: #f6f1e7; --panel: #fffaf0; --panel-2: #fdf6e3;
+  --purple: #7c3aed; --gold: #b8860b; --cyan: #0284c7;
+  --text: #3f3a33; --text-dim: #8a7f6d; --border: #e4d9c3;
+  --glow-purple: 0 0 12px rgba(124, 58, 237, .25);
+  --glow-gold: 0 0 12px rgba(184, 134, 11, .25);
+  --star-opacity: .15;
+}

@@ -1,0 +1,29 @@
+/* base.css — 重置与基础排版（全站共用；具体组件样式由后续任务追加） */
+
+/* —— 重置 —— */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+img { max-width: 100%; height: auto; }
+
+/* —— 基础排版 —— */
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+h1, h2 { font-family: var(--font-title); letter-spacing: .04em; }
+
+a { color: var(--cyan); }
+
+/* —— 通用节距 —— */
+.section { padding: var(--space-4) var(--space-2); }
+
+/* —— 动效偏好：reduced-motion 关闭平滑滚动 —— */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
