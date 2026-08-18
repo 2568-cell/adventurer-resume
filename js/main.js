@@ -1,5 +1,5 @@
 /* main.js — 入口：全局事件总线、导航交互、板块浏览记录、静态内容渲染与模块编排
- * 依赖: store.js、data/content.js(CONTENT)、theme.js(window.Theme)
+ * 依赖: store.js、data/content.js(CONTENT)、theme.js(window.Theme)、splash.js(window.Splash)
  * 对外: window.Bus；后续任务向 startApp() 追加模块 init 调用 */
 window.Bus = { handlers: {}, on(e, f) { (this.handlers[e] = this.handlers[e] || []).push(f); },
   emit(e, d) { (this.handlers[e] || []).forEach(f => f(d)); } };
@@ -54,14 +54,13 @@ function renderStatic() {
     '<p class="contact-note">' + C.contact.note + '</p>';
 }
 
-/* —— 应用启动编排：静态渲染最先，随后各模块 init（Task 4 将重构入口为 Splash.init(startApp)）—— */
+/* —— 应用启动编排：静态渲染最先，随后各模块 init（入口经开屏 Splash.init 放行）—— */
 function startApp() {
   renderStatic();
   Theme.init();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  if (!Store.get('visited')) Store.set('visited', true);   // 首访标记
   const burger = document.getElementById('nav-burger');
   const links = document.getElementById('nav-links');
   burger.addEventListener('click', () => links.classList.toggle('open'));
@@ -73,5 +72,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }), { threshold: .3 });
   document.querySelectorAll('.section').forEach(sec => observer.observe(sec));
 
-  startApp();                          // 编排入口：静态渲染 + 主题初始化
+  Splash.init(startApp);               // 开屏（T4）：首访显示传送阵，回访（ar_visited）直接进入
+  if (!Store.get('visited')) Store.set('visited', true);   // 首访标记（须在 Splash.init 之后，否则首访也会被当作回访跳过开屏）
 });

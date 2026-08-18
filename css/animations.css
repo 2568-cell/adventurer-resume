@@ -1,0 +1,104 @@
+/* animations.css — 关键帧动画库 + 开屏组件正式样式（魔法阵 / 退场 / 覆盖层容器）
+ * 职责: 全站 @keyframes 单一来源（后续任务按名消费）；
+ *       开屏 #splash 覆盖层样式与 .magic-circle 正式动画（覆盖 components.css 静态占位，占位定义保留不动）
+ * 依赖: tokens.css（颜色一律消费 CSS 变量）；加载顺序须在 components.css 之后
+ * 对外: 无 JS 接口；类契约：#splash.leaving 由 splash.js 添加，.magic-circle/.rune 由 index.html 提供
+ * 注意: prefers-reduced-motion 禁用策略由 T14 统一添加，本文件只定义关键帧与正式样式 */
+
+/* ============================================================
+ * —— 关键帧库（一次写全，后续任务直接消费）——
+ * ============================================================ */
+
+/* 魔法阵环旋转：360° 线性循环 */
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 反向旋转（双环视觉差） */
+@keyframes spin-reverse { to { transform: rotate(-360deg); } }
+
+/* 开屏退场：0.8s 内淡出 + 轻微放大（与 splash.js 800ms 同步） */
+@keyframes splash-fade-out { to { opacity: 0; transform: scale(1.05); } }
+
+/* 符文呼吸：opacity 强弱交替 */
+@keyframes rune-pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+
+/* 上下浮动（供头像 / 向导精灵使用） */
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* 表单错误抖动（Task 11 消费） */
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+/* 信鸽从左下飞至右上（Task 11 消费） */
+@keyframes dove-fly {
+  from { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  to   { transform: translate(55vw, -60vh) rotate(-18deg); opacity: 1; }
+}
+
+/* Toast 入场（Task 7 消费）：自下轻入 */
+@keyframes toast-in { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* ============================================================
+ * —— 开屏容器：全屏固定覆盖层 ——
+ * brief 未逐条列出容器定位样式，但无覆盖层则「开屏」不成立（会变成页面顶部内联块），
+ * 故在本任务文件补全最小必要样式；hidden 属性退场后必须彻底隐藏（主体页面可见的前提）
+ * ============================================================ */
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;                 /* 高于 topnav(50) / codex-overlay(100) / particles */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  background: var(--bg);
+  text-align: center;
+}
+#splash[hidden] { display: none; }   /* 作者 display 会覆盖 UA 的 [hidden] 规则，必须显式补回 */
+#splash.leaving { animation: splash-fade-out .8s ease-out forwards; }   /* 与 splash.js 800ms 同步 */
+
+#splash-title {
+  color: var(--gold);
+  font-family: var(--font-title);
+  letter-spacing: .12em;
+  text-shadow: var(--glow-gold);
+}
+
+/* 契约按钮：延续全站幽灵按钮语言（透明底 + 边框 + hover 光晕），颜色仅消费 CSS 变量 */
+#splash-enter, #splash-skip {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: .45rem 1.4rem;
+  background: transparent;
+  transition: border-color .25s ease, color .25s ease, box-shadow .25s ease;
+}
+#splash-enter { border: 1px solid var(--gold); color: var(--gold); }
+#splash-enter:hover { box-shadow: var(--glow-gold); }
+#splash-skip { border: 1px solid var(--border); color: var(--text-dim); }
+#splash-skip:hover { border-color: var(--purple); color: var(--text); }
+
+/* ============================================================
+ * —— 魔法阵正式样式（覆盖 components.css 静态占位，占位定义保留）——
+ * 两层虚线圆环反向旋转：.magic-circle 本体 12s 顺时针；::before 外扩环 9s 逆时针
+ * 中心符文 ✦ rune-pulse 呼吸，nth-child 交错相位
+ * ============================================================ */
+.magic-circle {
+  position: relative;               /* 供 ::before 外扩环定位 */
+  border: 2px dashed var(--purple); /* 覆盖占位的 solid gold */
+  animation: spin 12s linear infinite;
+}
+.magic-circle::before {
+  content: "";
+  position: absolute;
+  inset: -16px;                     /* 外扩一层虚线环 */
+  border: 2px dashed var(--purple);
+  border-radius: 50%;
+  animation: spin-reverse 9s linear infinite;
+}
+.magic-circle .rune {
+  animation: rune-pulse 2.4s ease-in-out infinite;   /* 覆盖占位的 animation: none */
+}
+.magic-circle .rune:nth-child(2) { animation-delay: .6s; }
+.magic-circle .rune:nth-child(3) { animation-delay: 1.2s; }
+.magic-circle .rune:nth-child(4) { animation-delay: 1.8s; }
