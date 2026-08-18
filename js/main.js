@@ -1,5 +1,5 @@
 /* main.js — 入口：全局事件总线、导航交互、板块浏览记录、静态内容渲染与模块编排
- * 依赖: store.js、data/content.js(CONTENT)、theme.js(window.Theme)、splash.js(window.Splash)
+ * 依赖: store.js、data/content.js(CONTENT)、theme.js(window.Theme)、splash.js(window.Splash)、guide.js(window.Guide)
  * 对外: window.Bus；后续任务向 startApp() 追加模块 init 调用 */
 window.Bus = { handlers: {}, on(e, f) { (this.handlers[e] = this.handlers[e] || []).push(f); },
   emit(e, d) { (this.handlers[e] || []).forEach(f => f(d)); } };
@@ -59,6 +59,7 @@ function startApp() {
   renderStatic();
   Theme.init();
   Particles.init();              // 星空粒子 + 鼠标拖尾（桌面/非简洁/无 reduced-motion 时启用）
+  Guide.init();                  // 向导伊蕾娜（T6）：状态机/台词/好感度；在 Theme 之后（订阅 theme 事件，顺序无关但稳妥放后）
 }
 
 document.addEventListener('DOMContentLoaded', () => {
