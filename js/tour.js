@@ -7,7 +7,7 @@
     { id: 'profile', scene: 'tour_profile' }, { id: 'skills', scene: 'tour_skills' },
     { id: 'quests', scene: 'tour_quests' }, { id: 'guild', scene: 'tour_guild' }
   ];
-  let mask, spot, step = 0, running = false, dismissFn = null;
+  let mask, spot, step = 0, running = false;
   function position() {   // 聚光框跟随目标区块，滚动/缩放时重算
     const el = document.getElementById(STEPS[step].id);
     const r = el.getBoundingClientRect();
@@ -33,6 +33,9 @@
       position(); Guide.say(STEPS[0].scene); Bus.emit('affection', 3);
     },
     next() {
+      const now = performance.now();
+      if (now - (this._lastNext || 0) < 400) return;   // 防连点跳步
+      this._lastNext = now;
       step++; if (step >= STEPS.length) return this.finish();
       document.getElementById(STEPS[step].id).scrollIntoView({ behavior: 'smooth', block: 'start' });
       position(); Guide.say(STEPS[step].scene); Bus.emit('affection', 3);
