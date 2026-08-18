@@ -58,6 +58,7 @@ function renderStatic() {
 function startApp() {
   renderStatic();
   Theme.init();
+  Particles.init();              // 星空粒子 + 鼠标拖尾（桌面/非简洁/无 reduced-motion 时启用）
 }
 
 document.addEventListener('DOMContentLoaded', () => {
