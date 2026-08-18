@@ -464,4 +464,70 @@ footer button:active { transform: scale(.97); }
 @media (max-width: 639px) {
   #codex-grid { grid-template-columns: repeat(2, 1fr); }
   #toast-root { top: 64px; }
+  #tour-next, #tour-skip { min-width: 44px; min-height: 44px; }   /* 触达区达标 */
 }
+
+/* ============================================================
+ * —— 新手引导 Tour（Task 8）：全屏遮罩 + 聚光挖洞
+ * 契约: index.html 含 <div id="tour-mask" hidden><div id="tour-spot"></div>
+ *       <button id="tour-next">下一步</button><button id="tour-skip">跳过导览</button></div>
+ *       （body 末尾）；JS 交互由 tour.js 负责，本文件只管视觉
+ * 层级: tour-mask z-index 80，低于向导(90)/图鉴(100)/toast(150)/开屏(200)，
+ *       故导览期间伊蕾娜气泡与成就 toast 依然可见可点
+ * ============================================================ */
+#tour-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 80;                       /* 高于顶栏(50)，低于向导(90) */
+  background: rgba(5, 8, 18, .85);   /* 计划指定遮罩色（任务契约固定值，非 token） */
+}
+#tour-mask[hidden] { display: none; }   /* 同 #guide[hidden] 模式：防 display 覆盖 UA 的 [hidden] 规则 */
+
+/* —— 聚光框：box-shadow 9999px 挖洞 = 视口内除目标区块外全部变暗 —— */
+#tour-spot {
+  position: absolute;                /* 相对 fixed 遮罩（视口 0,0），left/top 由 tour.js position() 写入 */
+  border: 2px solid var(--gold);
+  border-radius: 14px;               /* 计划指定圆角 */
+  box-shadow: var(--glow-gold), 0 0 0 9999px rgba(5, 8, 18, .85);   /* 金晕 + 挖洞阴影（契约固定色） */
+  transition: all .35s ease;         /* 滚动/缩放时 position() 重算，聚光框平滑跟随 */
+}
+
+/* —— 步骤文案区：固定于视口底部中央（聚光框可能贴屏沿，固定定位保证始终可见）——
+ *    样式走 token：--panel 底 / --text 字 / 小字 */
+.tour-note {
+  position: fixed;
+  left: 50%;
+  bottom: 4.6rem;                    /* 高于「下一步」按钮，不遮挡 */
+  transform: translateX(-50%);
+  padding: .4rem 1rem;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: .8rem;
+  white-space: nowrap;
+  box-shadow: var(--glow-gold);
+}
+
+/* —— 下一步 / 跳过导览：幽灵按钮（同 footer 按钮风格，fixed 底部居中/右下）——
+ *    为 mask 子元素（DOM 序在 spot 之后），绘制在聚光框与阴影之上 */
+#tour-next, #tour-skip {
+  position: fixed;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: .45rem 1.1rem;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color .25s ease, color .25s ease, box-shadow .25s ease;
+}
+#tour-next { left: 50%; bottom: var(--space-3); transform: translateX(-50%); }
+#tour-skip { right: var(--space-2); bottom: var(--space-3); }
+#tour-next:hover, #tour-skip:hover {
+  border-color: var(--purple);
+  color: var(--gold);
+  box-shadow: var(--glow-purple);
+}
+#tour-next:active { transform: translateX(-50%) scale(.97); }
+#tour-skip:active { transform: scale(.97); }
