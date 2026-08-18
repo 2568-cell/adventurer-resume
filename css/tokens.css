@@ -9,6 +9,7 @@
   --radius: 12px; --space-1: .5rem; --space-2: 1rem; --space-3: 2rem; --space-4: 4rem;
   --font-title: Georgia, "Times New Roman", "STZhongsong", "SimSun", serif;
   --font-body: system-ui, "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-anime: 'ZCOOL KuaiLe', Georgia, "Microsoft YaHei", sans-serif;
 }
 [data-theme="dawn"] {
   --bg: #f6f1e7; --panel: #fffaf0; --panel-2: #fdf6e3;
@@ -17,4 +18,5 @@
   --glow-purple: 0 0 12px rgba(124, 58, 237, .25);
   --glow-gold: 0 0 12px rgba(184, 134, 11, .25);
   --star-opacity: .15;
+  --font-anime: 'ZCOOL KuaiLe', Georgia, "Microsoft YaHei", sans-serif;
 }

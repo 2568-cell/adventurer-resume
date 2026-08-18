@@ -71,7 +71,10 @@ npx serve .
 ## 四、图片替换与版权提示
 
 - **头像**：将个人照片放到 `assets/img/`（如 `assets/img/me.jpg`），再修改 `content.js` 中 `avatar` 的路径即可。
-- **伊蕾娜立绘**：`assets/img/elaina.svg` 为占位立绘；替换时保持文件名不变，直接覆盖该文件，或改 `index.html` 中 `#guide-avatar` 的 `src`。
+- **伊蕾娜立绘**（T16 起已接入真实立绘，两处文件）：
+  - `assets/img/elaina.png`（807×2006 透明底 PNG）——向导立绘 `index.html` 的 `#guide-avatar`（full 态 260px 高、mini 态 40px 圆头像）与 404 页 `#nf-elaina`（320px 高）。替换时保持文件名不变直接覆盖即可，或改 `index.html` / `404.html` 中的 `src`。
+  - `assets/img/elaina-splash.png`（1584×2006 PNG）——开屏立绘 `.splash-elaina`（46vw 最大 420px）与秘密之地页 `.sec-elaina`（最大 480px 圆角大图）。
+  - 尺寸建议：立绘用透明底竖构图（比例 1:2.5 左右）；开屏大图可用同图或更高清版本（≥1600px 宽），文件过大时优先考虑 WebP 压缩（1MB 内为佳，`loading="lazy"` 已加在非首屏位置）。
 - **favicon**：`assets/img/favicon.svg`，直接覆盖即可。
 
 **版权提示**：站内伊蕾娜形象来自《魔女之旅》（详见致谢），仅供个人学习交流。发布前请确认站内所有图片素材的版权归属——**不要使用未授权的动漫截图**，建议用自己拍摄的照片、原创插画或注明可商用的图库素材（如 Unsplash、Pixabay 等）。
@@ -145,7 +148,9 @@ adventurer-resume/
 │   ├── form.js         公会登记处表单（演示）
 │   ├── audio.js        WebAudio 合成音效
 │   └── eastereggs.js   Konami 彩蛋
-└── assets/img/         占位头像 / 立绘 / favicon（SVG）
+├── assets/
+│   ├── img/             占位头像 / 伊蕾娜立绘（elaina.png、elaina-splash.png）/ favicon
+│   └── fonts/           站酷快乐体 ZCOOL KuaiLe（93 片 woff2 分片 + zcool.css @font-face）
 ```
 
 **模块通讯**：各模块通过 `main.js` 暴露的全局事件总线 `Bus` 解耦（`theme` / `simple-mode` / `guide-state` / `affection` / `form-submit` / `ach:unlock` 等事件），进度通过 `Store`（localStorage）持久化。
@@ -154,8 +159,9 @@ adventurer-resume/
 
 ## 八、致谢
 
-- 向导角色 **伊蕾娜** 来自白石定规的轻小说《魔女之旅》（动画化作品），本站使用其同人立绘仅作**个人学习交流**用途；若用于公开传播请确认版权，或替换为自有素材。
-- 站内美术均为 CSS / SVG 手写占位素材，未使用任何商业素材库。
+- 向导角色 **伊蕾娜** 来自白石定规的轻小说《魔女之旅》（动画化作品），本站使用的角色立绘素材取自《魔女之旅》官方公开素材（B 站专栏 [cv9214624](https://www.bilibili.com/read/cv9214624) 的拆解资源），仅供**学习交流**使用，**禁止商用**；若用于公开传播请确认版权，或替换为自有素材。
+- 站内标题与装饰字体为 **站酷快乐体（ZCOOL KuaiLe）**，遵循 SIL OFL 1.1 开源许可，经 Google Fonts 下载（`assets/fonts/`）。
+- 站内其余美术均为 CSS / SVG 手写占位素材，未使用任何商业素材库。
 - 感谢所有浏览到这里的人——愿你的冒险，也有奇遇。
 
 ---

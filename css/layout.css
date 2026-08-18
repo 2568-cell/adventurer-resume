@@ -69,6 +69,25 @@ footer {
   z-index: 60;
 }
 
+/* ============================================================
+ * —— 章节日文副标（T16）：h2 两行结构不占 HTML（组件层 .section > h2::after 已被让位，
+ *    —— 渐变下划线迁至 h2 自身背景，components.css）——文案按 section id 分设 ——
+ * ============================================================ */
+.section > h2::after {
+  display: block;
+  margin-top: 4px;                   /* 上距 4px，紧贴主标题 */
+  font-family: var(--font-anime);
+  font-size: .8rem;
+  font-weight: 400;
+  color: var(--text-dim);
+  letter-spacing: .25em;
+}
+#profile h2::after { content: 'プロフィール'; }
+#skills h2::after { content: '修行場'; }
+#quests h2::after { content: 'クエストログ'; }
+#tavern h2::after { content: '酒場'; }
+#guild h2::after { content: 'ギルド受付'; }
+
 /* —— 平板 640–1023：hero 单列 —— */
 @media (max-width: 1023px) {
   #hero {

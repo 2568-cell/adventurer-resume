@@ -16,12 +16,24 @@ body {
   line-height: 1.6;
 }
 
-h1, h2 { font-family: var(--font-title); letter-spacing: .04em; }
+h1, h2, h3 { font-family: var(--font-anime); letter-spacing: .04em; }
 
 a { color: var(--cyan); }
 
 /* —— 通用节距 —— */
 .section { padding: var(--space-4) var(--space-2); }
+
+/* —— 全屏网点纹理（T16）：1px 网点铺满视口，z-index:-1 垫在内容与 #particles(-1, DOM 序在后) 之下，
+ *    颜色走 color-mix 消费 --text，双主题自适应；pointer-events:none 不拦截交互 —— */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(color-mix(in srgb, var(--text) 5%, transparent) 1px, transparent 1.4px);
+  background-size: 9px 9px;
+}
 
 /* —— 动效偏好：reduced-motion 关闭平滑滚动与全站动画/过渡（T14 统一策略）—— */
 @media (prefers-reduced-motion: reduce) {

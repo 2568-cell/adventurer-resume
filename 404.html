@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 · 异世界冒险者</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6 23 Q16 4 26 23 Z' fill='%238b5cf6'/><rect x='3' y='23' width='26' height='5' rx='2' fill='%23f5c76a'/><path d='M16 6 L17.5 14.5 L26 16 L17.5 17.5 L16 26 L14.5 17.5 L6 16 L14.5 14.5 Z' fill='%23f5c76a'/></svg>">
+<link rel="stylesheet" href="assets/fonts/zcool.css">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/components.css">
@@ -31,21 +32,37 @@
   letter-spacing: .15em;
 }
 .nf-hint { color: var(--text-dim); font-size: .95rem; }
-.elaina {
-  width: 150px;
-  height: 200px;
-  object-fit: cover;
-  border: 1px solid var(--border);
-  border-radius: calc(var(--radius) - 4px);
-  background: var(--panel-2);
-  box-shadow: var(--glow-purple);
-  animation: float 3s ease-in-out infinite;   /* float 关键帧在 animations.css（单一来源） */
+/* T16 迷路立绘：真实立绘 elaina.png，高 320px，底部 mask 渐隐入背景 + 上下浮动 */
+.nf-elaina {
+  height: 320px;
+  width: auto;
+  -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent);
+  mask-image: linear-gradient(to bottom, black 82%, transparent);
+  animation: float 4s ease-in-out infinite;   /* float 关键帧在 animations.css（单一来源） */
 }
+/* T16 台词漫画气泡：与向导气泡同语言（2px 粗描边 + 旋转 45° 方角尾翼 + 字距微调） */
 #nf-text {
-  max-width: 520px;
-  color: var(--text);
+  position: relative;
+  max-width: 420px;
+  padding: .7rem 1rem;
+  background: var(--text);
+  color: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 10px;
   line-height: 1.7;
-  font-style: italic;
+  letter-spacing: .02em;
+}
+#nf-text::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  background: var(--text);
+  border-left: 2px solid var(--border);
+  border-top: 2px solid var(--border);
+  transform: translateX(-50%) rotate(45deg);
 }
 /* 金色幽灵按钮：同开屏「缔结冒险契约」语言（透明底 + 金边 + hover 金晕） */
 .btn-gold {
@@ -68,7 +85,7 @@
     <div class="magic-circle"><span class="rune">✦</span><span class="rune">✦</span><span class="rune">✦</span><span class="rune">✦</span></div>
     <h1>404</h1>
     <p class="nf-hint">传送魔法阵出了一点偏差，你走进了一条不存在的走廊。</p>
-    <img class="elaina" src="assets/img/elaina.svg" alt="伊蕾娜">
+    <img class="nf-elaina" src="assets/img/elaina.png" alt="迷路的伊蕾娜" loading="lazy">
     <p id="nf-text"></p>
     <button id="nf-back" class="btn-gold">返回传送阵</button>
   </main>

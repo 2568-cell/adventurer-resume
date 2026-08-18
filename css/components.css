@@ -28,7 +28,7 @@
  * ============================================================ */
 .logo {
   color: var(--gold);
-  font-family: var(--font-title);
+  font-family: var(--font-anime);
   font-weight: bold;
   letter-spacing: .08em;
   text-decoration: none;
@@ -61,6 +61,7 @@
 #hero .name {
   font-size: clamp(2rem, 5vw, 3.5rem);
   color: var(--text);
+  font-family: var(--font-anime);    /* T16 动漫字体（hero 大标题） */
   text-shadow: var(--glow-purple);   /* 紫色文字发光 */
 }
 #hero .title {
@@ -94,25 +95,48 @@
   object-fit: cover;
 }
 
+/* —— 漫画放射速度线（T16）：#hero 右上角为圆心的 repeating-conic 双圈叠加，
+ *    isolation 隔离层级使 z-index:-1 压在 hero 文字之后、hero 之上；
+ *    颜色走 color-mix 消费 --purple，双主题自适应；仅桌面 ≥1024 显示 —— */
+@media (min-width: 1024px) {
+  #hero {
+    position: relative;
+    isolation: isolate;
+  }
+  #hero::before, #hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: repeating-conic-gradient(from 0deg at 100% 0, transparent 0deg 6deg,
+      color-mix(in srgb, var(--purple) 6%, transparent) 6deg 8deg);
+    -webkit-mask-image: radial-gradient(circle at 100% 0, black 0%, transparent 58%);
+    mask-image: radial-gradient(circle at 100% 0, black 0%, transparent 58%);
+  }
+  #hero::after {
+    background: repeating-conic-gradient(from 4deg at 100% 0, transparent 0deg 6deg,
+      color-mix(in srgb, var(--purple) 4%, transparent) 6deg 8deg);
+  }
+}
+
 /* ============================================================
- * —— 板块标题：金色 ◆ 前缀 + 渐变下划线 ——
+ * —— 板块标题：金色 ◆ 前缀 + 渐变下划线 + 日文副标 ——
+ * T16 两行结构（不占 HTML 结构）：h2 本体放中文主标题，::after 放日文副标
+ * （副标文案与字距在 layout.css 按 section id 分设）；渐变下划线由 ::after
+ * 让位给 h2 自身背景（background-size 76×3 + padding-bottom 预留），三行共存
  * ============================================================ */
 .section > h2 {
   position: relative;
   margin-bottom: var(--space-2);
   color: var(--text);
+  background-image: linear-gradient(90deg, var(--purple), var(--gold), var(--cyan));
+  background-size: 76px 3px;
+  background-position: 0 calc(100% - 14px);
+  background-repeat: no-repeat;
+  padding-bottom: 20px;               /* 为日文副标 + 下划线预留的高度 */
 }
 .section > h2::before { content: "◆ "; color: var(--gold); font-size: .8em; }
-.section > h2::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -6px;
-  width: 76px;
-  height: 3px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--purple), var(--gold), var(--cyan));
-}
 
 /* ============================================================
  * —— 六维属性条：label + 紫→青渐变进度 ——
@@ -149,7 +173,7 @@
 #profile h3 {
   margin: var(--space-2) 0 .25rem;
   color: var(--gold);
-  font-family: var(--font-title);
+  font-family: var(--font-anime);
   font-size: 1.1rem;
   letter-spacing: .06em;
 }
@@ -164,6 +188,7 @@
   gap: var(--space-2);
 }
 .trait-card {
+  position: relative;                /* 供 kirakira ✦ 角标定位（T16） */
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -176,6 +201,28 @@
   box-shadow: var(--glow-purple);     /* hover 紫色微光 */
   transform: translateY(-3px);
 }
+/* —— 卡片 kirakira：hover 时右上角 ✦ 弹入（T16 动漫装饰，双卡共用）——
+ *    pointer-events:none 不拦截任务卡整卡点击 */
+.trait-card::after, .quest-card::after {
+  content: '✦';
+  position: absolute;
+  top: -10px;
+  right: 12px;
+  z-index: 1;
+  color: var(--gold);
+  font-size: 1rem;
+  line-height: 1;
+  text-shadow: var(--glow-gold);
+  opacity: 0;
+  transform: scale(.3) rotate(-30deg);
+  transition: opacity .25s ease, transform .3s ease;
+  pointer-events: none;
+}
+.trait-card:hover::after, .quest-card:hover::after {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
 .trait-card svg {
   width: 46px;
   height: 46px;
@@ -186,7 +233,7 @@
   stroke-linejoin: round;
 }
 .trait-card svg .gold { stroke: var(--gold); }
-.trait-card h3 { margin: var(--space-1) 0 .25rem; color: var(--gold); font-family: var(--font-title); }
+.trait-card h3 { margin: var(--space-1) 0 .25rem; color: var(--gold); font-family: var(--font-anime); }
 .trait-card p { color: var(--text-dim); font-size: .875rem; }
 
 /* ============================================================
@@ -262,19 +309,29 @@
 footer button {
   background: transparent;
   color: var(--text);
-  border: 1px solid var(--border);
+  border: 2px solid var(--border);    /* T16 漫画感加粗描边 */
   border-radius: 999px;
   padding: .45rem 1.1rem;
   font: inherit;
+  font-family: var(--font-anime);     /* T16 动漫字体 */
   cursor: pointer;
   transition: border-color .25s ease, color .25s ease, box-shadow .25s ease;
 }
 footer button:hover {
   border-color: var(--purple);
   color: var(--gold);
-  box-shadow: var(--glow-purple);     /* hover 紫色微光 */
+  box-shadow: var(--glow-purple), inset 0 0 10px color-mix(in srgb, var(--purple) 18%, transparent);   /* 双层：外紫光 + 内紫晕 */
 }
 footer button:active { transform: scale(.97); }
+/* T16 页脚题词：© 灰の魔女エレーナと冒険者の物語（动漫字体小字，双主题自动适配） */
+.footer-note {
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-anime);
+  font-size: .78rem;
+  color: var(--text-dim);
+  letter-spacing: .12em;
+}
 
 /* ============================================================
  * —— 彩蛋图鉴弹层：全屏遮罩 + 居中网格（.show 显示）——
@@ -352,28 +409,53 @@ footer button:active { transform: scale(.97); }
 /* 同 #splash[hidden] 模式：防 display 覆盖 UA 的 [hidden] 规则；.hidden 类为关闭态 */
 #guide[hidden], #guide.hidden { display: none; }
 
-/* —— full 态：260px 立绘卡（--panel 底 + --border 边框，立绘浮空 + 白气泡）—— */
+/* —— full 态（T16）：220px 立绘卡，伊蕾娜真实立绘 elaina.png ——
+ *    --guide-av-h 记录立绘高度，供名牌 .guide-nameplate 绝对定位锚点计算（下沿叠名牌） */
 #guide.full {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-1);
-  width: 260px;
+  width: 220px;
   padding: var(--space-2);
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--glow-purple);
+  --guide-av-h: 260px;
 }
+/* 立绘：通栏裁切 + 中上对齐取头部（露脸）+ 底部 mask 淡出融入卡片 —— 名牌压在下沿
+ * 说明: elaina.png(807×2006) 顶部约 600px 为透明留白（人物头在 ~35% 处），
+ *       故 object-position 用 50% 42% 而非 top center，保证脸部落在 78% 可视区 */
 #guide.full #guide-avatar {
-  width: 150px;
-  height: 200px;
+  width: 100%;
+  height: var(--guide-av-h);
   object-fit: cover;
-  border: 1px solid var(--border);
-  border-radius: calc(var(--radius) - 4px);
-  background: var(--panel-2);
+  object-position: 50% 42%;
+  -webkit-mask-image: linear-gradient(to bottom, black 78%, transparent);
+  mask-image: linear-gradient(to bottom, black 78%, transparent);
   animation: float 3s ease-in-out infinite;   /* 上下浮动（animations.css float 关键帧） */
   cursor: pointer;
+}
+/* 名牌：立绘下沿叠印「灰の魔女 · エレーナ」—— --panel-2 半透明底 + 1px 金色描边 + 动漫字体 */
+.guide-nameplate {
+  position: absolute;
+  top: calc(var(--space-2) + var(--guide-av-h) - 26px);   /* 锚在立绘底部（含卡内边距） */
+  left: var(--space-2);
+  right: var(--space-2);
+  z-index: 2;
+  padding: .16rem .4rem;
+  background: color-mix(in srgb, var(--panel-2) 74%, transparent);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  font-family: var(--font-anime);
+  font-size: .72rem;
+  color: var(--text);
+  text-align: center;
+  letter-spacing: .08em;
+  text-shadow: 0 0 6px color-mix(in srgb, var(--gold) 45%, transparent);
+  white-space: nowrap;
+  pointer-events: none;              /* 名牌不拦截点击 */
 }
 #guide-bubble {
   position: relative;
@@ -383,21 +465,25 @@ footer button:active { transform: scale(.97); }
   padding: .6rem .8rem;
   background: var(--text);           /* 夜间近白气泡；黎明主题反转（token 纯色，可读性由 var(--bg) 文字保证） */
   color: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: 2px solid var(--border);   /* T16 漫画风粗描边 */
+  border-radius: 10px;
   font-size: .85rem;
   line-height: 1.5;
+  letter-spacing: .02em;             /* T16 字距微调 */
   cursor: pointer;                   /* 点气泡=闲聊（guide.js） */
 }
-#guide-bubble::after {               /* 小三角尾翼：指向上方立绘 */
+/* T16 漫画风尾翼：旋转 45° 方角（锐角三角），左上两缘描边 → 旋转后两条缘线汇于尖端 */
+#guide-bubble::after {
   content: "";
   position: absolute;
   top: -7px;
   right: 50%;
-  transform: translateX(50%);
-  border-left: 7px solid transparent;
-  border-right: 7px solid transparent;
-  border-bottom: 7px solid var(--text);
+  width: 12px;
+  height: 12px;
+  background: var(--text);
+  border-left: 2px solid var(--border);
+  border-top: 2px solid var(--border);
+  transform: translateX(50%) rotate(45deg);
 }
 #guide-text { margin: 0; white-space: pre-wrap; }
 
@@ -424,23 +510,26 @@ footer button:active { transform: scale(.97); }
   box-shadow: var(--glow-gold);
 }
 
-/* —— mini 态：44px 圆头像 + 金色呼吸光晕（.pulse 效果，提示可点唤醒）—— */
+/* —— mini 态（T16）：40px 圆头像（elaina.png 头部，object-position 中上 露脸）+ 金色呼吸光晕 —— */
 #guide.mini { display: block; }
 #guide.mini #guide-avatar {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   object-fit: cover;
+  object-position: 50% 42%;         /* 与 full 态一致：取头部（避开立绘顶部透明留白） */
   border: 1px solid var(--gold);
   border-radius: 50%;
   cursor: pointer;
   animation: guide-pulse 2s ease-in-out infinite;
 }
+#guide.mini .guide-nameplate,
 #guide.mini #guide-bubble,
 #guide.mini #guide-minimize,
 #guide.mini #guide-close { display: none; }
 /* 呼吸光晕关键帧在 animations.css（单一来源，本文件只消费） */
 
-/* —— 移动端 <640px：full 态缩小为边缘探出（立绘圆头半藏屏沿，气泡浮于卡上）—— */
+/* —— 移动端 <640px：full 态缩小为边缘探出（立绘圆头半藏屏沿，气泡浮于卡上）——
+ * T16：头像改 elaina.png 圆形露脸（圆裁剪取头部），名牌随 --guide-av-h 下移 —— */
 @media (max-width: 639px) {
   #guide.full {
     right: -8px;
@@ -448,8 +537,15 @@ footer button:active { transform: scale(.97); }
     width: 170px;
     padding: .6rem;
     align-items: flex-end;           /* 立绘右贴卡缘，圆头探出屏沿 */
+    --guide-av-h: 130px;
   }
-  #guide.full #guide-avatar { width: 130px; height: 170px; }
+  #guide.full #guide-avatar { width: 130px; height: 130px; border-radius: 50%; }
+  .guide-nameplate {
+    top: calc(.6rem + var(--guide-av-h) - 26px);
+    font-size: .64rem;
+    left: .6rem;
+    right: .6rem;
+  }
   #guide-close { right: 14px; }      /* 右 8px 在屏外，按钮内移保持可点 */
   #guide-bubble {
     position: absolute;              /* 浮于立绘卡上方，避让屏沿裁剪 */
@@ -458,13 +554,15 @@ footer button:active { transform: scale(.97); }
     width: min(240px, 80vw);
     margin-bottom: .4rem;
   }
-  #guide-bubble::after {             /* 尾翼反转朝下，指向下方立绘头部 */
+  #guide-bubble::after {             /* 尾翼反转朝下，指向下方立绘头部（旋转 45° 方角，右下两缘描边汇于下尖端） */
     top: auto;
-    bottom: -7px;
+    bottom: -8px;
     right: 84px;
-    transform: none;
-    border-bottom: none;
-    border-top: 7px solid var(--text);
+    border-left: none;
+    border-top: none;
+    border-right: 2px solid var(--border);
+    border-bottom: 2px solid var(--border);
+    transform: rotate(45deg);
   }
 }
 
@@ -483,6 +581,7 @@ footer button:active { transform: scale(.97); }
   pointer-events: none;       /* 不拦截页面点击 */
 }
 .ach-toast {
+  position: relative;                /* 供拟声词角标定位（T16） */
   display: flex;
   align-items: center;
   gap: var(--space-1);
@@ -494,6 +593,19 @@ footer button:active { transform: scale(.97); }
   border-radius: var(--radius);
   box-shadow: var(--glow-gold);
   animation: toast-in .4s ease-out;      /* 滑入关键帧（animations.css） */
+}
+/* T16 拟声词角标：キラッ！金色动漫字体，右上角小字斜置 */
+.ach-toast::after {
+  content: 'キラッ！';
+  position: absolute;
+  top: -11px;
+  right: 8px;
+  font-family: var(--font-anime);
+  font-size: .72rem;
+  color: var(--gold);
+  text-shadow: var(--glow-gold);
+  transform: rotate(-8deg);
+  pointer-events: none;
 }
 .ach-toast .ach-icon { font-size: 1.3rem; }
 .ach-toast b { color: var(--gold); font-size: .9rem; }
@@ -559,6 +671,7 @@ footer button:active { transform: scale(.97); }
   border-radius: 999px;
   padding: .45rem 1.1rem;
   font: inherit;
+  font-family: var(--font-anime);     /* T16 动漫字体 */
   cursor: pointer;
   transition: border-color .25s ease, color .25s ease, box-shadow .25s ease;
 }
@@ -600,7 +713,7 @@ footer button:active { transform: scale(.97); }
   margin: 0 0 .15rem;
   padding-left: 2.4rem;
   color: var(--gold);
-  font-family: var(--font-title);
+  font-family: var(--font-anime);
   font-size: 1.15rem;
   letter-spacing: .06em;
 }
@@ -768,6 +881,7 @@ footer button:active { transform: scale(.97); }
   gap: var(--space-2);
 }
 .quest-card {
+  position: relative;                /* 供 kirakira ✦ 角标定位（T16） */
   background: var(--panel);
   border: 1px solid var(--border);
   border-left: 3px solid var(--purple);        /* 默认紫色；按难度覆盖 */
@@ -785,7 +899,7 @@ footer button:active { transform: scale(.97); }
 .quest-card:has(.diff-s) { border-left-color: var(--cyan); }
 
 .quest-head { display: flex; align-items: center; gap: var(--space-1); }
-.quest-head h3 { flex: 1; margin: 0; color: var(--gold); font-family: var(--font-title); font-size: 1.05rem; letter-spacing: .03em; }
+.quest-head h3 { flex: 1; margin: 0; color: var(--gold); font-family: var(--font-anime); font-size: 1.05rem; letter-spacing: .03em; }
 
 /* —— 难度徽章：圆形描边，档位色；A 金加微光 —— */
 .quest-diff {

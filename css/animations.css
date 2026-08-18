@@ -70,14 +70,44 @@
 
 #splash-title {
   color: var(--gold);
-  font-family: var(--font-title);
+  font-family: var(--font-anime);    /* T16 动漫字体 */
   letter-spacing: .12em;
   text-shadow: var(--glow-gold);
 }
 
+/* T16 日文副标：ようこそ、異世界へ（动漫字体 + 宽字距，紧贴主标题） */
+.splash-jp {
+  margin: -1rem 0;
+  font-family: var(--font-anime);
+  font-size: 1.05rem;
+  color: var(--text-dim);
+  letter-spacing: .3em;
+}
+
+/* T16 开屏立绘：elaina-splash.png 绝对定位右下偏下，46vw 最大 420px，
+ * 底部 mask 渐隐入背景，缓慢上下浮动（复用 float 关键帧 6s）；z-index:-1 垫在标题按钮之下 */
+.splash-elaina {
+  position: absolute;
+  right: 8%;
+  bottom: 8%;
+  z-index: -1;
+  width: 46vw;
+  max-width: 420px;
+  height: auto;
+  opacity: .92;
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, black 16%);
+  mask-image: linear-gradient(to top, transparent 0%, black 16%);
+  animation: float 6s ease-in-out infinite;
+}
+[data-theme="dawn"] .splash-elaina { filter: brightness(1.05); }   /* 黎明主题提亮 */
+/* T16 性能与简洁：移动端不载入大图；reduced-motion 下隐藏（不播浮动的静图无意义） */
+@media (max-width: 639px) { .splash-elaina { display: none; } }
+@media (prefers-reduced-motion: reduce) { .splash-elaina { display: none; } }
+
 /* 契约按钮：延续全站幽灵按钮语言（透明底 + 边框 + hover 光晕），颜色仅消费 CSS 变量 */
 #splash-enter, #splash-skip {
   font: inherit;
+  font-family: var(--font-anime);    /* T16 动漫字体 */
   cursor: pointer;
   border-radius: 999px;
   padding: .45rem 1.4rem;
