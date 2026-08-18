@@ -710,3 +710,121 @@ footer button:active { transform: scale(.97); }
   .skill-tree .skill-node { opacity: 1; transform: none; margin: .25rem 0; background: transparent; border-color: transparent; }
   .skill-tree .skill-node .dot { left: .9rem; }
 }
+
+/* ============================================================
+ * —— 任务日志（Task 10）：任务卡 / 难度徽章 / 技术栈 chips / 展开详情
+ * 结构: #quest-list > article.quest-card > .quest-head(> .quest-diff 圆形难度徽章
+ *       + h3 + .quest-status) + .quest-client + .quest-summary
+ *       + .quest-tags(.chip) + .quest-detail(收获)；DOM 由 js/quests.js 生成
+ * 契约: 难度 A=金/B=紫/S=青（卡片左边框 3px 与徽章同色，:has() 按徽章类匹配整卡）；
+ *       detail 用 hidden 属性切换，[hidden] 显式改 display:block 保留 max-height 过渡；
+ *       .ongoing 类由 quests.js 按「进行中」追加（金色闪烁小圆点）
+ * 层级: 整卡可点击（高度远超 44px 触达线）；hover 上浮 + 紫色光晕
+ * ============================================================ */
+#quest-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-2);
+}
+.quest-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--purple);        /* 默认紫色；按难度覆盖 */
+  border-radius: var(--radius);
+  padding: var(--space-2);
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.quest-card:hover { transform: translateY(-3px); box-shadow: var(--glow-purple); }   /* hover 上浮 + 紫光 */
+.quest-card:active { transform: scale(.98); }                                        /* 按下反馈 */
+
+/* —— 难度左边框：A=金 / B=紫 / S=青 —— */
+.quest-card:has(.diff-a) { border-left-color: var(--gold); }
+.quest-card:has(.diff-b) { border-left-color: var(--purple); }
+.quest-card:has(.diff-s) { border-left-color: var(--cyan); }
+
+.quest-head { display: flex; align-items: center; gap: var(--space-1); }
+.quest-head h3 { flex: 1; margin: 0; color: var(--gold); font-family: var(--font-title); font-size: 1.05rem; letter-spacing: .03em; }
+
+/* —— 难度徽章：圆形描边，档位色；A 金加微光 —— */
+.quest-diff {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--purple);
+  border-radius: 50%;
+  color: var(--purple);
+  font-size: .8rem;
+  font-weight: 700;
+}
+.quest-diff.diff-a { border-color: var(--gold); color: var(--gold); box-shadow: var(--glow-gold); }
+.quest-diff.diff-b { border-color: var(--purple); color: var(--purple); }
+.quest-diff.diff-s { border-color: var(--cyan); color: var(--cyan); }
+
+/* —— 状态：已完成=灰点；进行中=金色闪烁小圆点 —— */
+.quest-status {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: .78rem;
+  color: var(--text-dim);
+}
+.quest-status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  opacity: .55;
+}
+.quest-status.ongoing { color: var(--gold); }
+.quest-status.ongoing::before {
+  background: var(--gold);
+  box-shadow: var(--glow-gold);
+  animation: status-blink 1.2s ease-in-out infinite;
+}
+/* 状态闪烁关键帧（任务专属；animations.css 为本任务外文件故就地定义，同 guide-pulse 先例） */
+@keyframes status-blink { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+
+/* —— 委托人（次级文本）与摘要（正文）层级分明 —— */
+.quest-client { margin: var(--space-1) 0 0; color: var(--text-dim); font-size: .85rem; }
+.quest-summary { margin: .35rem 0 0; color: var(--text); font-size: .9rem; line-height: 1.5; }
+
+/* —— 技术栈：圆角小徽章 —— */
+.quest-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: var(--space-1); }
+.chip {
+  padding: .15rem .6rem;
+  background: var(--panel-2);
+  color: var(--cyan);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: .75rem;
+}
+
+/* —— 展开详情：max-height 过渡（[hidden] 显式 block 保留过渡；分隔线随内容展开）—— */
+.quest-detail[hidden] { display: block; }
+.quest-detail {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin-top: var(--space-1);
+  padding: 0 var(--space-2);
+  transition: max-height .4s ease, padding .4s ease, opacity .3s ease;
+}
+.quest-detail:not([hidden]) { max-height: 240px; opacity: 1; padding: .5rem var(--space-2) .1rem; }
+.quest-detail::before {
+  content: "";
+  display: block;
+  border-top: 1px dashed var(--border);
+  margin-bottom: .45rem;
+}
+.quest-detail p { margin: 0; color: var(--text); font-size: .85rem; }
+
+/* —— 移动 <640：任务卡单列（整卡点击，高度远超 44px 触达线）—— */
+@media (max-width: 639px) {
+  #quest-list { grid-template-columns: 1fr; }
+}

@@ -62,6 +62,7 @@ function startApp() {
   Guide.init();                  // 向导伊蕾娜（T6）：状态机/台词/好感度；在 Theme 之后（订阅 theme 事件，顺序无关但稳妥放后）
   Achievements.init();           // 成就引擎（T7）：契约者静默入库 + 图鉴/toast 事件绑定；在 Guide 之后（依赖 store/Bus 就绪）
   Skills.render();               // 技能树（T9）：在 Guide/Achievements 之后（节点点击依赖 store/Bus/Guide 就绪），在 Tour 之前（导览聚焦技能区时节点已就位）
+  Quests.render();               // 任务日志（T10）：在 Skills 之后（任务卡依赖 store/Bus/Guide/CONTENT 就绪），在 Tour 之前（导览聚焦任务区时卡片已就位）
   Tour.init();                   // 新手引导（T8）：首访 2.5s 后聚光导览；在 Guide/Achievements 之后（依赖 store/Bus/Guide 就绪）
 }
 
