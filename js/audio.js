@@ -10,6 +10,7 @@
     } catch (e) { ctx = null; }   // 创建失败静默降级，不中断 Bus 后续 handler
   }
   function tone(freq, dur, type = 'sine', gain = .08, when = 0) {
+    if (!ctx) return;   // ensure 失败已置 null，防止解引用异常中断 Bus 链
     const t = ctx.currentTime + when, o = ctx.createOscillator(), g = ctx.createGain();
     o.type = type; o.frequency.value = freq;
     g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);

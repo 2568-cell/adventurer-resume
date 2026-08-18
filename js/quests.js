@@ -5,7 +5,8 @@
  * 注: 「进行中」状态追加 .ongoing 类（components.css 金色闪烁小圆点钩子；
  *     CSS 无法按文字内容选择，故状态类由本文件按 q.status 追加） */
 (function () {
-  const opened = new Set(Store.get('quest_opened', []));   // ar_ 前缀键 quest_opened
+  const openedRaw = Store.get('quest_opened', []);   // ar_ 前缀键 quest_opened；localStorage 损坏守卫（脏数据不炸页）
+  const opened = new Set(Array.isArray(openedRaw) ? openedRaw : []);
   const Quests = {
     render() {
       const list = document.getElementById('quest-list'); list.innerHTML = '';

@@ -1,6 +1,7 @@
 /* main.js — 入口：全局事件总线、导航交互、板块浏览记录、静态内容渲染与模块编排
- * 依赖: store.js、data/content.js(CONTENT)、theme.js(window.Theme)、splash.js(window.Splash)、guide.js(window.Guide)、achievements.js(window.Achievements)、audio.js(window.AudioFX)
- * 对外: window.Bus；后续任务向 startApp() 追加模块 init 调用 */
+ * 依赖: store.js、data/(content.js CONTENT + dialogues.js DIALOGUES)、theme.js、splash.js、particles.js、
+ *       guide.js、achievements.js、skills.js、quests.js、tour.js、form.js、audio.js、eastereggs.js
+ * 对外: window.Bus；各模块 init 编排见 startApp()（注释含顺序理由） */
 window.Bus = { handlers: {}, on(e, f) { (this.handlers[e] = this.handlers[e] || []).push(f); },
   emit(e, d) { (this.handlers[e] || []).forEach(f => f(d)); } };
 
@@ -47,10 +48,10 @@ function renderStatic() {
       (TRAIT_ICONS[t.icon] || '') + '</svg>' +
       '<h3>' + t.name + '</h3><p>' + t.desc + '</p></div>').join('');
 
-  // 公会登记处：邮箱(mailto) + 手机号 + 委托文案
+  // 公会登记处：邮箱(mailto) + 手机号（字段缺失时整行不渲染，不显示 undefined）+ 委托文案
   $('contact-info').innerHTML =
     '<p class="contact-line"><span class="contact-label">📮 邮箱</span><a href="mailto:' + C.contact.email + '">' + C.contact.email + '</a></p>' +
-    '<p class="contact-line"><span class="contact-label">📞 手机</span><span>' + C.contact.phone + '</span></p>' +
+    (C.contact.phone ? '<p class="contact-line"><span class="contact-label">📞 手机</span><span>' + C.contact.phone + '</span></p>' : '') +
     '<p class="contact-note">' + C.contact.note + '</p>';
 }
 
@@ -83,7 +84,8 @@ document.addEventListener('DOMContentLoaded', () => {
     Bus.emit('simple-mode', v); syncSimpleBtn(v);
   });
   // 板块浏览记录（结局评语用）：section 进入视口 30% 即记录
-  const seen = new Set(Store.get('seen_sections', []));
+  const seenRaw = Store.get('seen_sections', []);   // 先取原始值再判型，localStorage 损坏守卫（脏数据不炸页）
+  const seen = new Set(Array.isArray(seenRaw) ? seenRaw : []);
   const observer = new IntersectionObserver((entries) => entries.forEach(en => {
     if (en.isIntersecting) { seen.add(en.target.id); Store.set('seen_sections', [...seen]); }
   }), { threshold: .3 });

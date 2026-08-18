@@ -10,7 +10,16 @@
                spark: cs.getPropertyValue('--purple').trim(),
                gold: cs.getPropertyValue('--gold').trim() };
   }
-  function resize() { cv.width = innerWidth; cv.height = innerHeight; }
+  function resize() {
+    cv.width = innerWidth; cv.height = innerHeight;
+    // 移动端重评（收尾修复 M5）：resize 后「变窄关闭 / 变宽按 init 同款判定式重开」。
+    // 不追踪关闭原因，仅按全局判定（simple_mode 未开 && !reduced-motion && >=640 才重开），
+    // 与简洁模式开关互不冲突：enable 有幂等守卫，simple-mode 事件仍独立控制。
+    // 注：init 内首次 resize 调用即生效（此时尚未 enable，判定结果与 init 的 on 一致，无双开风险）
+    if (innerWidth < 640 && enabled) Particles.enable(false);
+    else if (innerWidth >= 640 && !Store.get('simple_mode', false) &&
+             !matchMedia('(prefers-reduced-motion: reduce)').matches) Particles.enable(true);
+  }
   function spawn() {  // 星空初始化：随机位置/半径 .5-2px/闪烁相位
     stars = Array.from({ length: STAR_COUNT }, () => ({
       x: Math.random() * cv.width, y: Math.random() * cv.height,

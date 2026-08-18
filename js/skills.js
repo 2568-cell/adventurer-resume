@@ -4,7 +4,8 @@
  * 对外: window.Skills = { render } */
 (function () {
   const TIER = { legend: '传说', advanced: '进阶', basic: '入门' };
-  const viewed = new Set(Store.get('skill_viewed', []));   // 复用 ar_ 前缀键 skill_viewed
+  const viewedRaw = Store.get('skill_viewed', []);   // 复用 ar_ 前缀键 skill_viewed；localStorage 损坏守卫（脏数据不炸页）
+  const viewed = new Set(Array.isArray(viewedRaw) ? viewedRaw : []);
   let subscribed = false;   // 简洁模式订阅：首次 render 时注册一次（main.js 最后加载 Bus 才就绪，IIFE 顶部订阅会炸）
   const Skills = {
     render() {
