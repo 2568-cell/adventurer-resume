@@ -1,6 +1,6 @@
 /* guide.js — 向导伊蕾娜：状态机(full/mini/hidden)、打字机气泡、台词轮换、好感度、待机催促
  * 依赖: store.js, main.js(Bus), dialogues.js
- * 对外: window.Guide = { init, say, addAffection, minimize, close, wake, state }
+ * 对外: window.Guide = { init, say, addAffection, minimize, close, wake }
  * 广播: Bus.emit('guide-state', mode)（音频语气音用；好感度不回发事件，外部通过 Bus.emit('affection', n) 增好感）
  * 互动数值见 Global Constraints；满级(85)解锁「挚友」成就与壁纸下载提示 */
 (function () {
@@ -47,7 +47,7 @@
       if (t && state.ui === 'full') typewrite(t);   // mini/hidden 态不显示，避免破坏最小化持久化
       return t; },
     addAffection(n) {
-      state.affection = Math.min(100, state.affection + n);
+      state.affection = Math.max(0, Math.min(100, state.affection + n));   // 双向钳位 [0,100]
       Store.set('affection', state.affection);   // 不回发 affection 事件，避免与自身订阅回环
       const lv = LV.filter(v => v <= state.affection).length;
       if (lv > state.level) {

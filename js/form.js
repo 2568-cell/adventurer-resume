@@ -10,7 +10,7 @@
         ev.preventDefault();
         const name = form.elements.name.value.trim();
         const msg = form.elements.msg.value.trim();
-        if (!name || !msg) {           // 校验失败：抖动 + 红边
+        if (!name || !msg) {           // 校验失败：抖动
           form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
           return;
         }

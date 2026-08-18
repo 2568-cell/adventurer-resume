@@ -24,6 +24,15 @@
 /* 上下浮动（供头像 / 向导精灵使用） */
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
+/* 向导 mini 头像呼吸光晕（Task 6 消费；颜色仅消费 token） */
+@keyframes guide-pulse {
+  0%, 100% { box-shadow: var(--glow-gold); transform: scale(1); }
+  50%      { box-shadow: 0 0 26px var(--gold); transform: scale(1.06); }
+}
+
+/* 任务「进行中」状态金色闪烁（Task 10 消费；颜色仅消费 token） */
+@keyframes status-blink { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+
 /* 表单错误抖动（Task 11 消费） */
 @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 

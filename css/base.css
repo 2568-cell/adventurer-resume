@@ -23,7 +23,8 @@ a { color: var(--cyan); }
 /* —— 通用节距 —— */
 .section { padding: var(--space-4) var(--space-2); }
 
-/* —— 动效偏好：reduced-motion 关闭平滑滚动 —— */
+/* —— 动效偏好：reduced-motion 关闭平滑滚动与全站动画/过渡（T14 统一策略）—— */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

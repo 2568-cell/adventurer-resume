@@ -23,6 +23,7 @@ const ICONS = { scroll:'📜', hat:'🎓', sword:'⚔️', eye:'👁', egg:'🥚
       Bus.on('ach:unlock', id => this.unlock(id));
     },
     unlock(id, silent) {
+      if (!ACHIEVEMENTS_DATA.some(a => a.id === id)) return;   // 未知成就 id 直接忽略（防脏数据入栈）
       if (this.unlocked.includes(id)) return;
       this.unlocked.push(id); Store.set('achievements', this.unlocked);
       Bus.emit('ach:unlocked', id);

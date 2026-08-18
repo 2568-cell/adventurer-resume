@@ -426,12 +426,7 @@ footer button:active { transform: scale(.97); }
 #guide.mini #guide-bubble,
 #guide.mini #guide-minimize,
 #guide.mini #guide-close { display: none; }
-
-/* 呼吸光晕关键帧（向导专属，颜色仅消费 token；animations.css 为本任务外文件故就地定义） */
-@keyframes guide-pulse {
-  0%, 100% { box-shadow: var(--glow-gold); transform: scale(1); }
-  50%      { box-shadow: 0 0 26px var(--gold); transform: scale(1.06); }
-}
+/* 呼吸光晕关键帧在 animations.css（单一来源，本文件只消费） */
 
 /* —— 移动端 <640px：full 态缩小为边缘探出（立绘圆头半藏屏沿，气泡浮于卡上）—— */
 @media (max-width: 639px) {
@@ -637,6 +632,7 @@ footer button:active { transform: scale(.97); }
 .skill-node.lit { opacity: 1; transform: translateY(0); }
 /* hover 放大 + 档位色光晕；!important 压过 skills.js 的入场 stagger 内联 delay */
 .skill-node.lit:hover { transform: scale(1.05); transition-delay: 0s !important; }
+.skill-node.lit:active { transition-delay: 0s !important; }   /* 按下反馈不被 stagger 延迟拖慢 */
 .skill-node:active { transform: scale(.98); }
 .skill-name { font-weight: 600; letter-spacing: .02em; }
 
@@ -818,10 +814,8 @@ footer button:active { transform: scale(.97); }
 .quest-status.ongoing::before {
   background: var(--gold);
   box-shadow: var(--glow-gold);
-  animation: status-blink 1.2s ease-in-out infinite;
+  animation: status-blink 1.2s ease-in-out infinite;   /* 关键帧在 animations.css（单一来源） */
 }
-/* 状态闪烁关键帧（任务专属；animations.css 为本任务外文件故就地定义，同 guide-pulse 先例） */
-@keyframes status-blink { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
 
 /* —— 委托人（次级文本）与摘要（正文）层级分明 —— */
 .quest-client { margin: var(--space-1) 0 0; color: var(--text-dim); font-size: .85rem; }

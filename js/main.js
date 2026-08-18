@@ -74,6 +74,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const links = document.getElementById('nav-links');
   burger.addEventListener('click', () => links.classList.toggle('open'));
   links.addEventListener('click', (ev) => { if (ev.target.tagName === 'A') links.classList.remove('open'); });
+  // 简洁模式开关：切换并广播，按钮文案按当前值同步（Particles/Skills 各自订阅响应）
+  const btnSimple = document.getElementById('btn-simple');
+  const syncSimpleBtn = (v) => { btnSimple.textContent = v ? '简洁模式 ✓' : '简洁模式'; };
+  syncSimpleBtn(Store.get('simple_mode', innerWidth < 640));
+  btnSimple.addEventListener('click', () => {
+    const v = Store.toggle('simple_mode', innerWidth < 640);
+    Bus.emit('simple-mode', v); syncSimpleBtn(v);
+  });
   // 板块浏览记录（结局评语用）：section 进入视口 30% 即记录
   const seen = new Set(Store.get('seen_sections', []));
   const observer = new IntersectionObserver((entries) => entries.forEach(en => {

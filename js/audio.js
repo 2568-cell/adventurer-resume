@@ -2,8 +2,13 @@
  * 默认静音（浏览器 autoplay 政策 + 用户偏好），#btn-audio 开启/关闭，持久化 ar_audio。
  * 依赖: store.js；对外: window.AudioFX = { init, play, setEnabled, enabled } */
 (function () {
-  let ctx = null, enabled = false;
-  function ensure() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); }
+  let ctx = null;
+  function ensure() {
+    try {
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+    } catch (e) { ctx = null; }   // 创建失败静默降级，不中断 Bus 后续 handler
+  }
   function tone(freq, dur, type = 'sine', gain = .08, when = 0) {
     const t = ctx.currentTime + when, o = ctx.createOscillator(), g = ctx.createGain();
     o.type = type; o.frequency.value = freq;

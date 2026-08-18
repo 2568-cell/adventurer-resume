@@ -35,7 +35,9 @@
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const mobile = innerWidth < 640;
       const simple = Store.get('simple_mode', mobile);  // 移动端默认开简洁
-      this.enable(!simple && !reduced && !mobile);
+      const on = !simple && !reduced && !mobile;
+      cv.style.display = on ? '' : 'none';   // 幂等守卫会跳过首次同值调用，初值在此显式同步
+      this.enable(on);
       addEventListener('resize', resize);
       Bus.on('theme', readColors);
       Bus.on('simple-mode', v => this.enable(!v && !reduced && innerWidth >= 640));
@@ -46,8 +48,11 @@
       });
       spawn();
     },
-    enable(on) { enabled = on; cv.style.display = on ? '' : 'none';
-      if (on) raf = requestAnimationFrame(tick); else cancelAnimationFrame(raf); },
+    enable(on) {
+      if (on === enabled) return;          // 幂等守卫：重复开启不叠加 rAF（T14 审查遗留修复）
+      enabled = on; cv.style.display = on ? '' : 'none';
+      if (on) raf = requestAnimationFrame(tick); else cancelAnimationFrame(raf);
+    },
     burst(x, y, n = 24) {  // 金色爆发：用于契约缔结/表单提交
       if (!enabled) return;
       for (let i = 0; i < n; i++) trail.push({ x, y, r: 1.5 + Math.random() * 2.5, color: colors.gold, born: performance.now() });

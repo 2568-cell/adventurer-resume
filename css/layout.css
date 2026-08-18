@@ -1,7 +1,7 @@
 /* layout.css — 骨架布局：顶栏 / 主区 / hero 网格 / 响应式断点
  * 职责: 全站骨架与断点（桌面 ≥1024 全特效 / 平板 640–1023 单列 / 移动 <640 汉堡+字号下调）
  * 依赖: tokens.css（--space-* 等间距令牌）
- * 对外: 无 JS 接口；#guide.mobile 由 guide.js 追加（本文件只提供形态钩子）
+ * 对外: 无 JS 接口
  * 注意: 移动端禁止横向滚动（overflow-x: clip），所有尺寸用相对单位 */
 html, body { overflow-x: clip; }
 
@@ -22,6 +22,14 @@ html, body { overflow-x: clip; }
 }
 #nav-burger { display: none; }
 #nav-links { display: flex; gap: var(--space-2); list-style: none; }
+
+/* —— 星空粒子画布：固定全屏背景层（不占文档流、不拦截点击；stars 绘制于其上的装饰层）—— */
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;              /* 置于内容之下、页面背景之上 */
+  pointer-events: none;
+}
 
 /* —— 主区：1100px 居中 —— */
 main { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 var(--space-2); }
@@ -53,7 +61,7 @@ footer {
   background: var(--panel);
 }
 
-/* —— 向导精灵：桌面为右下悬浮球（.mobile 钩子由 guide.js 添加）—— */
+/* —— 向导精灵：fixed 右下悬浮球（形态视觉与移动端探出形态在 components.css）—— */
 #guide {
   position: fixed;
   right: var(--space-2);
@@ -118,15 +126,6 @@ footer {
 
   /* 属性条单列排布，避免 200px 窄卡 */
   #attr-bars { grid-template-columns: 1fr; }
-
-  /* 向导精灵移动形态：底部通栏气泡条（guide.js 加 .mobile 后生效） */
-  #guide.mobile {
-    left: 0;
-    right: 0;
-    bottom: 0;
-    border-radius: 0;
-    border-top: 1px solid var(--border);
-  }
 
   /* 页脚按钮移动端触达区 ≥44px */
   footer button { min-width: 44px; min-height: 44px; }
