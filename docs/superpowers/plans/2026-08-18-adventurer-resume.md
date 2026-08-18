@@ -608,7 +608,7 @@ node --check js/particles.js && node --check js/splash.js && echo SYNTAX_OK
 /* guide.js — 向导伊蕾娜：状态机(full/mini/hidden)、打字机气泡、台词轮换、好感度、待机催促
  * 依赖: store.js, main.js(Bus), dialogues.js
  * 对外: window.Guide = { init, say, addAffection, minimize, close, wake, state }
- * 广播: Bus.emit('affection', n) / Bus.emit('guide-state', state)
+ * 广播: Bus.emit('guide-state', mode)（音频语气音用；好感度不回发事件，外部通过 Bus.emit('affection', n) 增好感）
  * 互动数值见 Global Constraints；满级(85)解锁「挚友」成就与壁纸下载提示 */
 (function () {
   const LV = [0, 15, 35, 60, 85];                       // 等级阈值
@@ -648,13 +648,14 @@ node --check js/particles.js && node --check js/splash.js && echo SYNTAX_OK
       Bus.on('form-submit', () => this.say('form_submit'));
       this.resetIdle();
       addEventListener('pointerdown', () => this.resetIdle());
-      this.say('intro');                                 // 开场白
-      if (state.ui === 'mini') this.say('wake');
+      if (state.ui === 'full') this.say('intro');        // 开场白（mini 态等用户点击唤醒再说话）
     },
-    say(sceneKey) { const t = pick(sceneKey); if (t) { this.setUi('full'); typewrite(t); } return t; },
+    say(sceneKey) { const t = pick(sceneKey);
+      if (t && state.ui === 'full') typewrite(t);   // mini/hidden 态不显示，避免破坏最小化持久化
+      return t; },
     addAffection(n) {
       state.affection = Math.min(100, state.affection + n);
-      Store.set('affection', state.affection); Bus.emit('affection', state.affection);
+      Store.set('affection', state.affection);   // 不回发 affection 事件，避免与自身订阅回环
       const lv = LV.filter(v => v <= state.affection).length;
       if (lv > state.level) {
         state.level = lv;
