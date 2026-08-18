@@ -205,11 +205,13 @@
 #contact-info a:hover { color: var(--gold); border-color: var(--gold); }
 .contact-note { margin-top: .5rem; color: var(--text-dim); font-size: .875rem; }
 
-/* 登记表单基础样式（提交交互由后续任务完善） */
+/* 登记表单（Task 11 完善）：控件 --panel-2 底 + --border 边框，聚焦 2px 紫光；
+ * 校验失败抖动（.shake 引用 animations.css shake 关键帧，仅一次不重复定义） */
 #contact-form { display: grid; gap: var(--space-1); }
 #contact-form input, #contact-form textarea {
   width: 100%;
-  background: var(--panel);
+  min-height: 44px;                 /* 移动端触达 ≥44px */
+  background: var(--panel-2);
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -218,10 +220,41 @@
 }
 #contact-form input:focus, #contact-form textarea:focus {
   outline: none;
-  border-color: var(--purple);
+  border: 2px solid var(--purple);
+  padding: calc(.5rem - 1px) calc(.75rem - 1px);   /* 加粗边框时内缩，避免控件跳动 */
   box-shadow: var(--glow-purple);
 }
 #contact-form textarea { min-height: 88px; resize: vertical; }
+#contact-form.shake { animation: shake .4s ease; }
+
+/* 提交按钮：复用全站幽灵按钮风格（透明底 + 边框 + hover 紫光） */
+#contact-form button {
+  min-height: 44px;
+  justify-self: start;
+  padding: .55rem 1.6rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color .25s ease, color .25s ease, box-shadow .25s ease;
+}
+#contact-form button:hover { border-color: var(--purple); color: var(--gold); box-shadow: var(--glow-purple); }
+#contact-form button:active { transform: scale(.97); }
+
+/* 信鸽（Task 11）：fixed 左下 64px，.fly 触发 dove-fly 飞越动画（关键帧在 animations.css，消费不重复定义） */
+#dove {
+  position: fixed;
+  left: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 95;                      /* 高于顶栏(50)/导览(80)/向导(90)，低于图鉴(100) */
+  font-size: 64px;
+  line-height: 1;
+  pointer-events: none;             /* 飞行途中不拦截点击 */
+}
+#dove[hidden] { display: none; }    /* 同 #guide[hidden] 模式：防 display 覆盖 UA 的 [hidden] 规则 */
+#dove.fly { animation: dove-fly 1.5s ease-out forwards; }
 
 /* ============================================================
  * —— 页脚：统一幽灵按钮（透明底、边框、hover 紫光）——

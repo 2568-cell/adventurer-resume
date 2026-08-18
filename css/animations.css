@@ -27,11 +27,13 @@
 /* 表单错误抖动（Task 11 消费） */
 @keyframes shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 
-/* 信鸽从左下飞至右上（Task 11 消费） */
+/* 信鸽从左下飞至右上（Task 11 消费）。
+ * Task 11 补全: 增加 50% 中间帧 scaleY(.75) 的轻微上下扇动（任务需求「轻微扇动」，原地修改不另立关键帧） */
 @keyframes dove-fly {
   from { transform: translate(0, 0) rotate(0deg); opacity: 0; }
   10%  { opacity: 1; }
-  to   { transform: translate(55vw, -60vh) rotate(-18deg); opacity: 1; }
+  50%  { transform: translate(27vw, -30vh) rotate(-9deg) scaleY(.75); }
+  to   { transform: translate(55vw, -60vh) rotate(-18deg) scaleY(1); opacity: 1; }
 }
 
 /* Toast 入场（Task 7 消费）：自下轻入 */
