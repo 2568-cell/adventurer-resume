@@ -23,7 +23,8 @@
           node.addEventListener('click', () => {
             if (!viewed.has(node.dataset.id)) {
               viewed.add(node.dataset.id); Store.set('skill_viewed', [...viewed]);
-              Bus.emit('affection', 1); Guide.say('skill_view');
+              Bus.emit('affection', 1);
+              if (viewed.size === 1) Guide.say('skill_view');   // 首次查看技能树时全局播一次（控制器裁决：spec §5 为全局一次，非逐节点）
               if (viewed.size >= all.length) Bus.emit('ach:unlock', 'trainer');
             }
             node.classList.toggle('open');   // 展开说明气泡
