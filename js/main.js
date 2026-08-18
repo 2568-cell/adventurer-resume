@@ -66,6 +66,7 @@ function startApp() {
   Quests.render();               // 任务日志（T10）：在 Skills 之后（任务卡依赖 store/Bus/Guide/CONTENT 就绪），在 Tour 之前（导览聚焦任务区时卡片已就位）
   Tour.init();                   // 新手引导（T8）：首访 2.5s 后聚光导览；在 Guide/Achievements 之后（依赖 store/Bus/Guide 就绪）
   Form.init();                   // 登记表单（T11）：校验/信鸽/粒子/事件广播；放最后（仅订阅表单 submit，无后续依赖）
+  EasterEggs.init();             // Konami 彩蛋（T13）：↑↑↓↓←→←→BA → 粒子雨 → 跳转 secret.html；须在 Particles.init 之后
 }
 
 document.addEventListener('DOMContentLoaded', () => {

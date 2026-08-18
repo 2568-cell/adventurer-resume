@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · 异世界冒险者</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6 23 Q16 4 26 23 Z' fill='%238b5cf6'/><rect x='3' y='23' width='26' height='5' rx='2' fill='%23f5c76a'/><path d='M16 6 L17.5 14.5 L26 16 L17.5 17.5 L16 26 L14.5 17.5 L6 16 L14.5 14.5 Z' fill='%23f5c76a'/></svg>">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
+<script defer src="js/store.js"></script>
+<script defer src="js/data/dialogues.js"></script>
+<style>
+/* 404 迷路页：独立于 index.html 的自包含页面。颜色一律消费 tokens.css 变量，不新增色值 */
+.nf-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-2);
+  text-align: center;
+  background: var(--bg);
+}
+.nf-page h1 {
+  font-size: clamp(3rem, 10vw, 5rem);
+  color: var(--text);
+  text-shadow: var(--glow-purple);
+  letter-spacing: .15em;
+}
+.nf-hint { color: var(--text-dim); font-size: .95rem; }
+.elaina {
+  width: 150px;
+  height: 200px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--panel-2);
+  box-shadow: var(--glow-purple);
+  animation: float 3s ease-in-out infinite;   /* float 关键帧在 animations.css（单一来源） */
+}
+#nf-text {
+  max-width: 520px;
+  color: var(--text);
+  line-height: 1.7;
+  font-style: italic;
+}
+/* 金色幽灵按钮：同开屏「缔结冒险契约」语言（透明底 + 金边 + hover 金晕） */
+.btn-gold {
+  margin-top: var(--space-1);
+  padding: .5rem 1.8rem;
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  font: inherit;
+  cursor: pointer;
+  transition: box-shadow .25s ease, transform .2s ease;
+}
+.btn-gold:hover { box-shadow: var(--glow-gold); }
+.btn-gold:active { transform: scale(.97); }
+</style>
+</head>
+<body>
+  <main class="nf-page">
+    <div class="magic-circle"><span class="rune">✦</span><span class="rune">✦</span><span class="rune">✦</span><span class="rune">✦</span></div>
+    <h1>404</h1>
+    <p class="nf-hint">传送魔法阵出了一点偏差，你走进了一条不存在的走廊。</p>
+    <img class="elaina" src="assets/img/elaina.svg" alt="伊蕾娜">
+    <p id="nf-text"></p>
+    <button id="nf-back" class="btn-gold">返回传送阵</button>
+  </main>
+  <script>
+    /* 404 内联脚本：随机台词 + 返回按钮（相对路径，GitHub Pages 子路径部署下也正确）。
+     * 注意: store.js/dialogues.js 为 defer 加载，DOMContentLoaded 时必已就绪（defer 先于该事件执行） */
+    document.addEventListener('DOMContentLoaded', function () {
+      document.title = '迷路了 · 404';
+      var nf = document.getElementById('nf-text');
+      var lines = (window.DIALOGUES && window.DIALOGUES.notfound) || [];
+      nf.textContent = lines[Math.floor(Math.random() * lines.length)] || '这里什么都没有哦。';
+      var back = document.getElementById('nf-back');
+      back.addEventListener('click', function () {
+        if (window.AudioFX && window.AudioFX.play) window.AudioFX.play('click');   // 本页未引 audio.js，守卫跳过
+        location.href = 'index.html';
+      });
+      if (window.AudioFX && window.AudioFX.play) window.AudioFX.play('click');     // 页面加载音效守卫（AudioFX 不存在则跳过）
+    });
+  </script>
+</body>
+</html>
