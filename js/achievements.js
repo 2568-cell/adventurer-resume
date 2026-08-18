@@ -17,7 +17,11 @@ const ICONS = { scroll:'📜', hat:'🎓', sword:'⚔️', eye:'👁', egg:'🥚
     unlocked: [],
     init() {
       this.unlocked = Store.get('achievements', []);
+      if (!Array.isArray(this.unlocked)) this.unlocked = [];   // localStorage 损坏守卫：脏数据不进成就栈
       if (!this.unlocked.includes('contract')) this.unlock('contract', true);  // 到访即得（静默）
+      // 复评（收尾修复）：secret.html 直写 Store 绕过 unlock()，若 hunter 恰为第 7 枚则回主页后
+      // 无 ach:unlock 事件再触发，博物学家会永久锁死——此处加载后按「集齐 7/7」重评一次；unlock 自带 includes 守卫，幂等安全。
+      if (this.unlocked.length >= ACHIEVEMENTS_DATA.length - 1) this.unlock('scholar', true);
       document.getElementById('btn-codex').addEventListener('click', () => this.openCodex());
       document.getElementById('codex-close').addEventListener('click', () => this.closeCodex());
       Bus.on('ach:unlock', id => this.unlock(id));
@@ -50,6 +54,15 @@ const ICONS = { scroll:'📜', hat:'🎓', sword:'⚔️', eye:'👁', egg:'🥚
           : `<span class="ach-icon">❓</span><b>？？？</b><p>还有 ${ACHIEVEMENTS_DATA.length - this.unlocked.length} 个彩蛋等待发现</p>`;
         grid.appendChild(card);
       });
+      // 彩蛋入口（spec §9 入口 3）：hunter 解锁后在图鉴底部显示「前往秘密之地」链接。
+      // grid.innerHTML='' 已同步清掉旧入口（重建 grid 时一并重建，不会重复）
+      if (this.unlocked.includes('hunter')) {
+        const a = document.createElement('a');
+        a.className = 'codex-entry';
+        a.href = 'secret.html';
+        a.textContent = '→ 前往秘密之地（secret.html）';
+        grid.appendChild(a);
+      }
       // 显示机制（T3 审查裁决）：components.css 基础态 display:none，.show 类切换 display:grid；hidden 属性一并同步（双保险）
       const overlay = document.getElementById('codex-overlay');
       overlay.classList.add('show');

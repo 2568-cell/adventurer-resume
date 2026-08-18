@@ -329,6 +329,18 @@ footer button:active { transform: scale(.97); }
 .codex-card p { margin: 0; color: var(--text-dim); font-size: .8rem; }
 .codex-card.got { border-color: var(--gold); box-shadow: var(--glow-gold); }
 .codex-card.locked { opacity: .55; filter: grayscale(.6); }
+/* —— 图鉴内秘密之地入口（spec §9 入口 3）：hunter 解锁后显示；金色字 + hover 下划线，跨满行居中 —— */
+.codex-entry {
+  grid-column: 1 / -1;
+  display: block;
+  margin: var(--space-1) auto 0;
+  color: var(--gold);
+  font-family: var(--font-title);
+  letter-spacing: .08em;
+  text-align: center;
+  text-decoration: none;
+}
+.codex-entry:hover { text-decoration: underline; }
 
 /* ============================================================
  * —— 向导伊蕾娜（Task 6）：状态机 full/mini/hidden + 移动端边缘探出 ——

@@ -27,6 +27,10 @@
     init() {
       state.affection = Store.get('affection', 0);
       state.level = LV.filter(v => v <= state.affection).length;
+      // 跨页回流（收尾修复）：secret.html 的「+5 好感度」可能把 affection 推过 85，
+      // 本页 addAffection 不会触发 lvup/挚友事件——此处补发挚友成就。startApp 中 Guide.init 先于
+      // Achievements.init 订阅 ach:unlock，同步 emit 会被丢弃，故延迟到订阅就绪后（成就幂等，台词错过可接受）。
+      if (state.affection >= 85) setTimeout(() => Bus.emit('ach:unlock', 'soulmate'), 0);
       state.ui = Store.get('guide_minimized', false) ? 'mini' : 'full';
       this.applyUi();
       document.getElementById('guide').hidden = false;
@@ -62,7 +66,9 @@
       const now = performance.now(); this._clicks = (this._clicks || []).filter(t => now - t < 3000);
       this._clicks.push(now);
       if (this._clicks.length >= 5) { this._clicks = [];
-        Bus.emit('ach:unlock', 'hunter'); this.say('secret'); }
+        Bus.emit('ach:unlock', 'hunter'); this.say('secret');
+        setTimeout(() => { location.href = 'secret.html'; }, 2000);   // 留 2 秒看台词再跳转（spec §9 入口 2）
+      }
     },
     setUi(mode) { state.ui = mode; document.getElementById('guide').className = mode; Bus.emit('guide-state', mode); },
     applyUi() { this.setUi(state.ui); },
