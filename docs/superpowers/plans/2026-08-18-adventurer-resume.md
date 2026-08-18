@@ -738,7 +738,7 @@ const ICONS = { scroll:'📜', hat:'🎓', sword:'⚔️', eye:'👁', egg:'🥚
       this.unlocked.push(id); Store.set('achievements', this.unlocked);
       Bus.emit('ach:unlocked', id);
       if (!silent) this.toast(id);
-      if (this.unlocked.length >= ACHIEVEMENTS_DATA.length) this.unlock('scholar', true);
+      if (this.unlocked.length >= ACHIEVEMENTS_DATA.length - 1) this.unlock('scholar', true);   // 除 scholar 外共 7 枚，集齐即解锁博物学家
     },
     toast(id) {   // 右上角滑入 3s：图标+名称+描述，金色描边
       const item = ACHIEVEMENTS_DATA.find(a => a.id === id); if (!item) return;
