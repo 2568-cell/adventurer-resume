@@ -1,0 +1,272 @@
+/* components.css — 组件样式：顶栏链接 / hero 标题 / 属性条 / 特质卡片 / 幽灵按钮 / 图鉴弹层
+ * 职责: 各 UI 组件的视觉呈现（暗色魔幻基调：金色装饰 + 紫色光晕）
+ * 依赖: tokens.css（颜色一律消费 CSS 变量，禁止硬编码色值）
+ * 对外: 无 JS 接口；配合 #codex-overlay.show、.attr-fill 内联宽度、trait-icon 内联 SVG */
+/* ============================================================
+ * —— 开屏魔法圆环（Task 4 动画，本任务只做静态占位）——
+ * ============================================================ */
+.magic-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem;
+  width: 180px;
+  height: 180px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  box-shadow: inset 0 0 26px var(--glow-gold), 0 0 26px var(--glow-gold);
+}
+.magic-circle .rune {
+  font-size: 1.15rem;
+  animation: none;               /* 占位期静止，动画由 Task 4 引入 */
+}
+.magic-circle .rune:nth-child(odd)  { color: var(--gold); }
+.magic-circle .rune:nth-child(even) { color: var(--purple); }
+
+/* ============================================================
+ * —— 顶栏：logo 金 + 链接 hover 金边下划线 ——
+ * ============================================================ */
+.logo {
+  color: var(--gold);
+  font-family: var(--font-title);
+  font-weight: bold;
+  letter-spacing: .08em;
+  text-decoration: none;
+  text-shadow: var(--glow-gold);
+  white-space: nowrap;
+}
+#nav-links a {
+  position: relative;
+  color: var(--text);
+  text-decoration: none;
+  padding: .25rem .125rem;
+}
+#nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--purple));
+  transition: width .25s ease;
+}
+#nav-links a:hover { color: var(--gold); text-shadow: var(--glow-gold); }
+#nav-links a:hover::after { width: 100%; }
+
+/* ============================================================
+ * —— hero：大标题 + 发光 / 称号 / MBTI 徽章 / 座右铭 / 头像 ——
+ * ============================================================ */
+#hero .name {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--text);
+  text-shadow: var(--glow-purple);   /* 紫色文字发光 */
+}
+#hero .title {
+  color: var(--cyan);
+  font-size: 1.3rem;
+  letter-spacing: .12em;
+}
+#hero .mbti {
+  display: inline-block;
+  margin-top: .5rem;
+  padding: .15rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-dim);
+  font-size: .9rem;
+  letter-spacing: .1em;
+}
+#hero .motto {
+  margin-top: .5rem;
+  color: var(--gold);
+  font-style: italic;
+  text-shadow: var(--glow-gold);
+}
+#hero-avatar {
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  box-shadow: var(--glow-gold);
+  background: var(--panel);
+  object-fit: cover;
+}
+
+/* ============================================================
+ * —— 板块标题：金色 ◆ 前缀 + 渐变下划线 ——
+ * ============================================================ */
+.section > h2 {
+  position: relative;
+  margin-bottom: var(--space-2);
+  color: var(--text);
+}
+.section > h2::before { content: "◆ "; color: var(--gold); font-size: .8em; }
+.section > h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 76px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--purple), var(--gold), var(--cyan));
+}
+
+/* ============================================================
+ * —— 六维属性条：label + 紫→青渐变进度 ——
+ * ============================================================ */
+.attr-bar {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-1) var(--space-2);
+}
+.attr-head { display: flex; justify-content: space-between; align-items: baseline; }
+.attr-name { color: var(--text); font-weight: 600; }
+.attr-value { color: var(--gold); font-variant-numeric: tabular-nums; }
+.attr-track {
+  height: 8px;
+  margin: .4rem 0 .3rem;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.attr-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--purple), var(--cyan));
+  box-shadow: var(--glow-purple);
+  transition: width .6s ease;
+}
+.attr-desc { font-size: .8rem; color: var(--text-dim); }
+
+/* ============================================================
+ * —— 档案区：h3 小节 ——
+ * ============================================================ */
+#profile h3 {
+  margin: var(--space-2) 0 .25rem;
+  color: var(--gold);
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  letter-spacing: .06em;
+}
+#profile p { color: var(--text-dim); }
+
+/* ============================================================
+ * —— 公会酒馆：特质卡片（紫金色内联 SVG 简笔图标）——
+ * ============================================================ */
+#trait-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--space-2);
+}
+.trait-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-2);
+  text-align: center;
+  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.trait-card:hover {
+  border-color: var(--purple);
+  box-shadow: var(--glow-purple);     /* hover 紫色微光 */
+  transform: translateY(-3px);
+}
+.trait-card svg {
+  width: 46px;
+  height: 46px;
+  fill: none;
+  stroke: var(--purple);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.trait-card svg .gold { stroke: var(--gold); }
+.trait-card h3 { margin: var(--space-1) 0 .25rem; color: var(--gold); font-family: var(--font-title); }
+.trait-card p { color: var(--text-dim); font-size: .875rem; }
+
+/* ============================================================
+ * —— 公会登记处：联系方式卡片 ——
+ * ============================================================ */
+#contact-info {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-2);
+  margin-bottom: var(--space-2);
+}
+.contact-line { margin-bottom: .35rem; }
+.contact-label { color: var(--text-dim); margin-right: .5rem; }
+#contact-info a { color: var(--cyan); text-decoration: none; border-bottom: 1px dashed var(--border); }
+#contact-info a:hover { color: var(--gold); border-color: var(--gold); }
+.contact-note { margin-top: .5rem; color: var(--text-dim); font-size: .875rem; }
+
+/* 登记表单基础样式（提交交互由后续任务完善） */
+#contact-form { display: grid; gap: var(--space-1); }
+#contact-form input, #contact-form textarea {
+  width: 100%;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .5rem .75rem;
+  font: inherit;
+}
+#contact-form input:focus, #contact-form textarea:focus {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: var(--glow-purple);
+}
+#contact-form textarea { min-height: 88px; resize: vertical; }
+
+/* ============================================================
+ * —— 页脚：统一幽灵按钮（透明底、边框、hover 紫光）——
+ * ============================================================ */
+footer button {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: .45rem 1.1rem;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color .25s ease, color .25s ease, box-shadow .25s ease;
+}
+footer button:hover {
+  border-color: var(--purple);
+  color: var(--gold);
+  box-shadow: var(--glow-purple);     /* hover 紫色微光 */
+}
+footer button:active { transform: scale(.97); }
+
+/* ============================================================
+ * —— 彩蛋图鉴弹层：全屏遮罩 + 居中网格（.show 显示）——
+ * ============================================================ */
+#codex-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  padding: var(--space-3);
+  overflow-y: auto;
+}
+#codex-overlay.show { display: grid; place-items: center; }
+#codex-close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+#codex-close:hover { border-color: var(--gold); color: var(--gold); box-shadow: var(--glow-gold); }

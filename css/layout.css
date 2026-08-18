@@ -1,0 +1,133 @@
+/* layout.css — 骨架布局：顶栏 / 主区 / hero 网格 / 响应式断点
+ * 职责: 全站骨架与断点（桌面 ≥1024 全特效 / 平板 640–1023 单列 / 移动 <640 汉堡+字号下调）
+ * 依赖: tokens.css（--space-* 等间距令牌）
+ * 对外: 无 JS 接口；#guide.mobile 由 guide.js 追加（本文件只提供形态钩子）
+ * 注意: 移动端禁止横向滚动（overflow-x: clip），所有尺寸用相对单位 */
+html, body { overflow-x: clip; }
+
+/* —— 顶栏：sticky 毛玻璃 —— */
+#topnav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  background: color-mix(in srgb, var(--panel) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+#nav-burger { display: none; }
+#nav-links { display: flex; gap: var(--space-2); list-style: none; }
+
+/* —— 主区：1100px 居中 —— */
+main { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 var(--space-2); }
+/* 节距（与 base.css 同值，聚合布局职责，保持契约一致） */
+.section { padding: var(--space-4) var(--space-2); }
+
+/* —— hero：两栏网格（左文字右头像，属性条通栏置底）—— */
+#hero {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  grid-template-rows: auto auto auto auto;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  padding: var(--space-4) var(--space-2);
+  min-height: calc(100vh - 70px);   /* 桌面全屏 hero 开场感 */
+}
+#hero .name, #hero .title, #hero .mbti, #hero .motto { grid-column: 1; }
+#hero-avatar { grid-column: 2; grid-row: 1 / 5; justify-self: center; }
+#attr-bars { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-2); }
+
+/* —— 页脚（布局层：驻底与排列）—— */
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+}
+
+/* —— 向导精灵：桌面为右下悬浮球（.mobile 钩子由 guide.js 添加）—— */
+#guide {
+  position: fixed;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 60;
+}
+
+/* —— 平板 640–1023：hero 单列 —— */
+@media (max-width: 1023px) {
+  #hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    text-align: center;
+  }
+  #hero .name, #hero .title, #hero .mbti, #hero .motto { grid-column: auto; }
+  #hero-avatar { grid-column: auto; grid-row: auto; justify-self: center; }
+  #attr-bars { grid-column: auto; text-align: left; }
+}
+
+/* —— 移动 <640：汉堡菜单 / 下拉展开 / 字号下调 / 触达区 ≥44px —— */
+@media (max-width: 639px) {
+  body { font-size: .95rem; }
+
+  #topnav { flex-wrap: wrap; }
+  #nav-burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+  /* 折叠成下拉：默认收起，.open 展开（main.js 的汉堡交互） */
+  #nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: var(--space-1) var(--space-2) var(--space-2);
+    background: color-mix(in srgb, var(--panel) 94%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  #nav-links.open { display: flex; }
+  #nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;      /* 触达区达标 */
+    padding: 0 var(--space-1);
+  }
+
+  .section h2 { font-size: 1.35rem; }
+
+  /* 属性条单列排布，避免 200px 窄卡 */
+  #attr-bars { grid-template-columns: 1fr; }
+
+  /* 向导精灵移动形态：底部通栏气泡条（guide.js 加 .mobile 后生效） */
+  #guide.mobile {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  /* 页脚按钮移动端触达区 ≥44px */
+  footer button { min-width: 44px; min-height: 44px; }
+}
