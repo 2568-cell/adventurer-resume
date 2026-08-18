@@ -1,0 +1,9 @@
+<!-- 占位图，替换方法见 README -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 200">
+  <rect width="150" height="200" rx="12" fill="#1a1428"/>
+  <path d="M75 12 L104 86 L46 86 Z" fill="#8b5cf6"/>
+  <rect x="32" y="82" width="86" height="12" rx="6" fill="#f5c76a"/>
+  <circle cx="75" cy="106" r="24" fill="#9aa0a8"/>
+  <path d="M32 200 Q38 134 75 132 Q112 134 118 200 Z" fill="#6d5bb8"/>
+  <circle cx="75" cy="150" r="5" fill="#f5c76a"/>
+</svg>

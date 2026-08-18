@@ -1,0 +1,19 @@
+<!-- 占位图，替换方法见 README -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="80%">
+      <stop offset="0" stop-color="#2a2140"/>
+      <stop offset="1" stop-color="#14101f"/>
+    </radialGradient>
+    <linearGradient id="cloak" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="url(#bg)"/>
+  <circle cx="100" cy="100" r="96" fill="none" stroke="#f5c76a" stroke-width="3"/>
+  <circle cx="100" cy="82" r="24" fill="#f5c76a"/>
+  <path d="M62 172 Q66 118 100 114 Q134 118 138 172 Z" fill="url(#cloak)"/>
+  <line x1="148" y1="184" x2="130" y2="44" stroke="#f5c76a" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="129" cy="36" r="10" fill="#f5c76a"/>
+</svg>

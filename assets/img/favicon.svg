@@ -1,0 +1,6 @@
+<!-- 占位图，替换方法见 README -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <path d="M6 23 Q16 4 26 23 Z" fill="#8b5cf6"/>
+  <rect x="3" y="23" width="26" height="5" rx="2" fill="#f5c76a"/>
+  <path d="M16 10 L17 13.5 L20.5 14 L17 14.5 L16 18 L15 14.5 L11.5 14 L15 13.5 Z" fill="#f5c76a"/>
+</svg>
